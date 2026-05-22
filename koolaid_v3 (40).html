@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kool-Aid Oh Yeah.</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Coiny&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --white: #FFFFFF;
+  --dark-blue: #0056A4;
+  --deep-blue: #003d7a;
+  --bright-blue: #0081EE;
+  --baby-blue: #56C2E5;
+  --red: #D52E32;
+  --yellow: #FFD400;
+  --purple: #763CBB;
+  --orange: #F47920;
+  --font-display: 'Coiny', cursive;
+  --font-body: 'Nunito', sans-serif;
+  --pi: clamp(1.5rem,5vw,6rem);
+  --pb: clamp(4rem,10vh,10rem);
+  --mw: 1400px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--white); color: #111; overflow-x: hidden; }
+
+/* PAGE TRANSITION */
+.pto { position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center; }
+.pto.on { opacity:1;pointer-events:all; }
+.pto-bg { position:absolute;inset:0;transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.76,0,.24,1); }
+.pto.on .pto-bg { transform:scaleY(1); }
+.pto-lbl { font-family:var(--font-display);font-size:clamp(4rem,10vw,10rem);position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:opacity .3s .3s,transform .3s .3s;letter-spacing:-.03em; }
+.pto.on .pto-lbl { opacity:1;transform:translateY(0); }
+
+/* NAVBAR */
+.nav { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,4vw,5rem);height:64px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1.5px solid rgba(0,86,164,.08); }
+.nav-logo { height:34px;object-fit:contain; }
+.nav-links { display:flex;gap:6px;list-style:none; }
+.nav-links a { font-family:var(--font-body);font-size:.82rem;font-weight:800;text-decoration:none;color:var(--white);padding:8px 20px;border-radius:999px;transition:transform .15s,filter .15s,box-shadow .15s;display:block; }
+.nav-links a:hover { transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 20px rgba(0,0,0,.18); }
+.nav-links a.on { filter:brightness(1.15);box-shadow:0 4px 16px rgba(0,0,0,.22);transform:translateY(-1px); }
+.n-oh  { background:var(--yellow);color:#111!important; }
+.n-bg  { background:var(--dark-blue); }
+.n-pe  { background:var(--purple); }
+.n-ch  { background:var(--red); }
+.n-now { background:var(--orange); }
+
+/* HERO */
+.hero { min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:var(--white);overflow:hidden;padding-top:64px; }
+.hb { position:absolute;border-radius:50%;pointer-events:none; }
+.hero-inner { display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:2;padding:var(--pb) var(--pi);max-width:var(--mw);width:100%; }
+.hero-img { width:clamp(160px,26vw,340px);margin-bottom:2rem;filter:drop-shadow(0 20px 40px rgba(213,46,50,.2));animation:fl 4s ease-in-out infinite; }
+@keyframes fl { 0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)} }
+.hero-hed { font-family:var(--font-display);font-size:clamp(4rem,9vw,9rem);line-height:.9;letter-spacing:-.04em;color:var(--dark-blue);margin-bottom:1.2rem; }
+.hero-hed .r { color:var(--red); }
+.hero-sub { font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.65;max-width:50ch;color:#444;margin-bottom:3rem; }
+.hero-nav { display:flex;flex-wrap:wrap;justify-content:center;gap:10px; }
+.bbtn { font-family:var(--font-body);font-weight:800;font-size:.88rem;text-decoration:none;padding:12px 28px;border-radius:999px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;display:inline-block; }
+.bbtn::after { content:'';position:absolute;top:18%;left:14%;width:28%;height:18%;background:rgba(255,255,255,.28);border-radius:50%;filter:blur(3px); }
+.bbtn:hover { transform:scale(1.07) translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.2); }
+.b-oh  { background:var(--yellow);color:#111; }
+.b-bg  { background:var(--dark-blue);color:#fff; }
+.b-pe  { background:var(--purple);color:#fff; }
+.b-ch  { background:var(--red);color:#fff; }
+.b-now { background:var(--orange);color:#fff; }
+
+/* SECTION BANNER full viewport */
+.sec-ban { min-height:100svh;display:flex;align-items:flex-end;padding:var(--pb) var(--pi) 6rem;position:relative;overflow:hidden; }
+.sec-ban-in { position:relative;z-index:2;max-width:var(--mw);width:100%;margin:0 auto; }
+.sec-num { font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem;display:block; }
+.sec-ttl { font-family:var(--font-display);font-size:clamp(4rem,11vw,11rem);line-height:.88;letter-spacing:-.03em; }
+.sec-desc { font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.65;max-width:50ch;margin-top:2rem; }
+.sd { position:absolute;border-radius:50%;pointer-events:none; }
+
+/* SUB BANNER smaller, within a section */
+.sub-ban { min-height:70svh;display:flex;align-items:flex-end;padding:clamp(3rem,7vh,7rem) var(--pi) 4rem;position:relative;overflow:hidden; }
+.sub-ban-in { position:relative;z-index:2;max-width:var(--mw);width:100%;margin:0 auto; }
+.sub-ttl { font-family:var(--font-display);font-size:clamp(3rem,7vw,7rem);line-height:.9;letter-spacing:-.02em; }
+
+/* === FULL-VIEWPORT 50/50 PANEL === */
+.vp { display:grid;grid-template-columns:1fr 1fr;min-height:100svh;overflow:hidden; }
+.vp.fl { direction:rtl; }
+.vp.fl > * { direction:ltr; }
+/* auto-height variant used when a split row follows below */
+.vp.auto { min-height:0; }
+.vp.auto .vi { min-height:0; }
+
+/* Image half */
+.vi { position:relative;overflow:hidden;background:#dceeff; }
+.vi img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block; }
+.vi.contain img { object-fit:contain;padding:3rem; }
+.vi-tag { position:absolute;bottom:20px;left:20px;background:rgba(255,255,255,.93);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;color:var(--dark-blue); }
+
+/* Text half */
+.vt { display:flex;flex-direction:column;justify-content:center;padding:clamp(3rem,6vw,6rem) clamp(2rem,4.5vw,5rem);gap:1.5rem;background:var(--white);overflow-y:auto; }
+
+/* === BIG STATEMENT CARD (full viewport, text only) === */
+.stmt-card { min-height:100svh;display:flex;align-items:center;padding:var(--pb) var(--pi);position:relative;overflow:hidden; }
+.stmt-card-in { max-width:var(--mw);margin:0 auto;width:100%;position:relative;z-index:2; }
+.stmt-super { font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2rem;display:block; }
+.stmt-big { font-family:var(--font-display);font-size:clamp(2.8rem,5.5vw,6rem);line-height:.95;letter-spacing:-.02em;max-width:18ch; }
+
+/* === INSIGHT BREAK CARD === */
+/* IDENTICAL structure across all sections only bg color and accent change */
+.ib { min-height:100svh;display:flex;align-items:center;padding:var(--pb) var(--pi);position:relative;overflow:hidden; }
+.ib-in { max-width:var(--mw);margin:0 auto;width:100%;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,8rem);align-items:start; }
+.ib-sup { font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2rem;display:block;color:rgba(255,255,255,.45);grid-column:1/-1; }
+.ib-stmt { font-family:var(--font-display);font-size:clamp(2.5rem,4.5vw,5rem);line-height:.95;letter-spacing:-.02em;color:#fff;margin-bottom:0; }
+.ib-body { font-size:clamp(.9rem,1vw,1rem);line-height:1.78;color:rgba(255,255,255,.72);max-width:100%;align-self:center; }
+.ib-deco { position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.05); }
+
+/* accent colors per section */
+.acc-yellow { color:var(--yellow); }
+.acc-blue   { color:var(--bright-blue); }
+.acc-lblue  { color:#7ecfff; }
+.acc-dark   { color:#111; }
+
+/* section backgrounds */
+.bg-blue   { background:var(--dark-blue); }
+.bg-bblue  { background:var(--bright-blue); }
+.bg-purple { background:var(--purple); }
+.bg-red    { background:var(--red); }
+.bg-orange { background:var(--orange); }
+.bg-yellow { background:var(--yellow); }
+.bg-dark   { background:#111; }
+
+/* TYPOGRAPHY */
+.tag { display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:999px;width:fit-content; }
+.tg-blue   { color:var(--dark-blue);background:rgba(0,86,164,.09); }
+.tg-purple { color:var(--purple);background:rgba(118,60,187,.09); }
+.tg-red    { color:var(--red);background:rgba(213,46,50,.08); }
+.tg-orange { color:var(--orange);background:rgba(244,121,32,.1); }
+
+.disp { font-family:var(--font-display);font-size:clamp(2.5rem,4vw,4.5rem);line-height:.95;letter-spacing:-.02em;color:var(--dark-blue); }
+.subh { font-family:var(--font-display);font-size:clamp(1.8rem,2.8vw,3rem);line-height:1;color:var(--dark-blue); }
+.body { font-size:clamp(.9rem,1vw,1rem);line-height:1.78;color:#2a2a2a;max-width:64ch; }
+.body + .body { margin-top:1rem; }
+
+/* positioning block */
+.pos-blk { background:rgba(0,86,164,.05);border-left:5px solid var(--dark-blue);border-radius:0 16px 16px 0;padding:1.8rem 2.2rem; }
+.pos-txt { font-family:var(--font-display);font-size:clamp(1.4rem,2.2vw,2.4rem);line-height:1.05;color:var(--dark-blue);letter-spacing:-.01em; }
+
+/* insight quote sidebar */
+.iq { border-left:4px solid var(--baby-blue);padding-left:1.2rem;font-size:.95rem;font-style:italic;color:#444;line-height:1.65; }
+
+/* PILLS word associations (same size everywhere) */
+.pills { display:flex;flex-wrap:wrap;gap:10px;margin-block:1rem; }
+.pill { font-family:var(--font-display);font-size:clamp(1.1rem,1.8vw,1.8rem);padding:8px 22px;border-radius:999px;letter-spacing:-.01em; }
+.p-bad  { background:rgba(213,46,50,.12);color:var(--red); }
+.p-good { background:rgba(26,140,70,.12);color:#1a7a3c; }
+.p-blue { background:rgba(0,86,164,.1);color:var(--dark-blue); }
+
+/* ASSOC PILLS same size as word pills, outlined */
+.assocs { display:flex;flex-wrap:wrap;gap:10px;margin-block:1rem; }
+.apill { font-family:var(--font-display);font-size:clamp(1.1rem,1.8vw,1.8rem);padding:8px 22px;border-radius:999px;border:2px solid rgba(0,86,164,.22);color:var(--dark-blue);background:transparent;letter-spacing:-.01em; }
+
+/* TWO-COL TEXT */
+.twocol { min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:var(--pb) var(--pi);background:var(--white); }
+.twocol-in { max-width:var(--mw);margin:0 auto;width:100%; }
+.twocol-grid { display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,5vw,6rem);margin-top:2rem; }
+
+/* TABLE */
+.tbl-wrap { overflow-x:auto;margin-block:1.5rem; }
+table { width:100%;border-collapse:collapse;font-size:.92rem; }
+th { font-family:var(--font-display);font-size:1.1rem;color:var(--dark-blue);text-align:left;padding:12px 16px;border-bottom:2px solid rgba(0,86,164,.2);background:rgba(0,86,164,.04); }
+td { padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.07);color:#2a2a2a;line-height:1.5; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:rgba(0,86,164,.03); }
+
+/* CLOSING */
+.closing { min-height:60svh;display:flex;align-items:center;padding:var(--pb) var(--pi);background:var(--white); }
+.closing-in { max-width:var(--mw);margin:0 auto;width:100%; }
+.closing-q { font-family:var(--font-display);font-size:clamp(2rem,3.5vw,3.8rem);line-height:1.05;letter-spacing:-.02em;color:var(--dark-blue);max-width:900px;padding:2.5rem 3rem;background:rgba(0,86,164,.05);border-radius:20px; }
+
+/* PLACEHOLDER */
+.ph { min-height:60svh;display:flex;align-items:center;justify-content:center; }
+.ph p { font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,0,0,.18); }
+
+/* OUTRO */
+.outro { min-height:100svh;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:var(--pb) var(--pi);text-align:center; }
+.outro-img { width:clamp(180px,24vw,360px);margin-bottom:2rem;position:relative;z-index:2;animation:fl 3.5s ease-in-out infinite; }
+.outro-hed { font-family:var(--font-display);font-size:clamp(5rem,16vw,16rem);line-height:.82;color:var(--red);letter-spacing:-.04em;position:relative;z-index:2; }
+.od { position:absolute;border-radius:50%;pointer-events:none; }
+
+/* REVEAL */
+.rv { opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease; }
+.rv.vis { opacity:1;transform:translateY(0); }
+
+
+/* SPLIT PANEL two equal cards side by side, no divider, top-aligned */
+.split { display:grid;grid-template-columns:1fr 1fr;background:var(--white); }
+.split-card { display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(2rem,4vw,5rem) clamp(2rem,4.5vw,5rem);gap:1.5rem; }
+@media(max-width:900px){ .split{grid-template-columns:1fr;} }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .vp{grid-template-columns:1fr;min-height:auto;}
+  .vp.fl{direction:ltr;}
+  .vi{min-height:55vw;position:relative;}
+  .vp.auto .vi{min-height:55vw;}
+  .twocol-grid{grid-template-columns:1fr;}
+  .nav-links a{font-size:.72rem;padding:7px 12px;}
+  .split{grid-template-columns:1fr;}
+}
+@media(max-width:900px){ .ib-in{grid-template-columns:1fr;} }
+@media(max-width:600px){.nav-links{display:none;}}
+
+#s-ch .disp { color:var(--red); }
+
+/* FLIP CARDS */
+.flip-card { perspective:1000px;cursor:pointer;height:280px; }
+.flip-inner { position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d; }
+.flip-card.flipped .flip-inner { transform:rotateY(180deg); }
+.flip-front,.flip-back { position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;gap:1rem;text-align:center; }
+.flip-back { transform:rotateY(180deg); }
+.flip-icon { font-size:2.4rem;line-height:1; }
+.flip-label { font-family:var(--font-display);font-size:clamp(1.3rem,2vw,1.8rem);color:#fff;line-height:1.05;letter-spacing:-.01em; }
+.flip-hint { font-size:.65rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:auto; }
+.flip-back p { font-size:.88rem;line-height:1.65;color:rgba(255,255,255,.9);font-family:var(--font-body); }
+@media(max-width:900px){
+  div[style*="grid-template-columns:repeat(5"] { grid-template-columns:repeat(2,1fr)!important; }
+  .flip-card { height:240px; }
+}
+@media(max-width:600px){
+  div[style*="grid-template-columns:repeat(5"] { grid-template-columns:1fr!important; }
+}
+
+
+.src-link { font-family:var(--font-body);font-size:.82rem;line-height:1.6;color:#fff;text-decoration:none;display:block;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.25);transition:color .15s; }
+a.src-link:hover { color:#000; }
+
+</style>
+</head>
+<body>
+
+<!-- PAGE TRANSITION -->
+<div class="pto" id="pto">
+  <div class="pto-bg" id="ptobg"></div>
+  <span class="pto-lbl" id="ptolbl"></span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <img class="nav-logo" src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Kool_aid_brand_logo.png" alt="Kool-Aid"/>
+  <ul class="nav-links" id="NL">
+    <li><a href="#s-oh"  class="n-oh"  data-c="#FFD400" data-t="#fff" style="color:#fff!important;">Oh Yeah</a></li>
+    <li><a href="#s-bg"  class="n-bg"  data-c="#0056A4" data-t="#fff">Background</a></li>
+    <li><a href="#s-pe"  class="n-pe"  data-c="#763CBB" data-t="#fff">Identity</a></li>
+    <li><a href="#s-ch"  class="n-ch"  data-c="#D52E32" data-t="#fff">Big Change</a></li>
+    <li><a href="#s-now" class="n-now" data-c="#F47920" data-t="#fff">Now What</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hb" style="width:560px;height:560px;background:rgba(86,194,229,.13);top:-130px;right:-150px;"></div>
+  <div class="hb" style="width:360px;height:360px;background:rgba(213,46,50,.07);bottom:-80px;left:-80px;"></div>
+  <div class="hb" style="width:170px;height:170px;background:rgba(255,212,0,.22);top:38%;right:9%;"></div>
+  <div class="hb" style="width:90px;height:90px;background:rgba(118,60,187,.12);top:20%;left:6%;"></div>
+  <div class="hero-inner">
+    <img class="hero-img" src="https://static.wikia.nocookie.net/adventures-of-chris-and-tifa/images/b/b3/KoolAidMan.png/revision/latest?cb=20250724002130" alt="Kool-Aid Man"/>
+    <h1 class="hero-hed">KOOL<span class="r">-</span>AID<br><span class="r">NOW.</span></h1>
+    <p class="hero-sub">A brand strategy deep dive into one of America's most recognizable and most misunderstood cultural icons.</p>
+    <nav class="hero-nav">
+      <a href="#s-oh"  class="bbtn b-oh"  data-c="#FFD400" data-t="#fff" style="color:#fff!important;">Oh Yeah</a>
+      <a href="#s-bg"  class="bbtn b-bg"  data-c="#0056A4" data-t="#fff">Background</a>
+      <a href="#s-pe"  class="bbtn b-pe"  data-c="#763CBB" data-t="#fff">Identity</a>
+      <a href="#s-ch"  class="bbtn b-ch"  data-c="#D52E32" data-t="#fff">Big Change</a>
+      <a href="#s-now" class="bbtn b-now" data-c="#F47920" data-t="#fff">Now What</a>
+    </nav>
+  </div>
+</section>
+
+<!-- OH YEAH -->
+<div id="s-oh">
+
+  <!-- HERO: yellow bg, image left, OH YEAH left-aligned -->
+  <section style="min-height:100svh;display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden;background:var(--yellow);">
+    <div style="position:relative;overflow:hidden;">
+      <img src="https://drive.google.com/thumbnail?id=1g7UaxSdmxkCpF95jTvfuCHtvIJMJ-Go0&sz=w1600" alt="Kool-Aid intro" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;display:block;"/>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(3rem,6vw,6rem) clamp(3rem,6vw,6rem) clamp(3rem,6vw,6rem) clamp(3rem,6vw,6rem);background:var(--yellow);">
+      <span style="font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,0,0,.35);display:block;margin-bottom:1rem;">Introduction</span>
+      <h2 style="font-family:var(--font-display);font-size:clamp(5rem,10vw,11rem);line-height:.88;letter-spacing:-.04em;color:#fff;margin-bottom:2rem;text-align:left;align-self:flex-start;">OH<br>YEAH.</h2>
+      <p style="font-family:var(--font-body);font-size:clamp(.85rem,1vw,.95rem);font-style:italic;color:rgba(0,0,0,.4);max-width:48ch;line-height:1.65;">"I made some Kool-Aid to get into the consumer's head."</p>
+    </div>
+  </section>
+
+  <!-- History -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://live.staticflickr.com/3502/3746321955_549300b6bf_b.jpg" alt="Kool-Aid 1927"/>
+      <span class="vi-tag">Since 1927</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Part 01 Introduction</span>
+      <h3 class="disp" style="color:var(--yellow);">Since 1927.</h3>
+      <p class="body">Kool-Aid was first introduced in 1927 as an affordable powdered drink mix designed to make large quantities of flavored beverages accessible to everyday households. Over time, the product evolved beyond its functional purpose and became deeply embedded within American family culture through affordability, participation, and routine household use.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">By the 1980s and 1990s, Kool-Aid's loud visuals, wall-breaking commercials, colorful flavor names, and MTV-inspired energy helped solidify the brand as a cultural icon. The Kool-Aid Man became one of the most recognizable mascots in food and beverage advertising, while slogans like "Oh Yeah!" transformed the brand into something larger than the drink itself.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">Kool-Aid moved naturally through childhood memories, internet culture, music, memes, and entertainment, creating a level of emotional recognition that many legacy beverage brands no longer maintain.</p>
+    </div>
+  </div>
+
+  <!-- The Real Problem: full viewport stmt, white sup text -->
+  <div class="stmt-card bg-yellow rv" style="min-height:100svh;">
+    <div class="ib-deco" style="width:500px;height:500px;top:-180px;right:-160px;background:rgba(0,0,0,.04);"></div>
+    <div class="stmt-card-in" style="max-width:100%;">
+      <span class="stmt-super" style="color:#fff;">The Real Problem</span>
+      <p style="font-family:var(--font-display);font-size:clamp(3.5rem,7vw,8rem);line-height:.92;letter-spacing:-.02em;color:#fff;max-width:100%;"><strong>Kool-Aid's biggest problem is not <span style="color:var(--dark-blue);">awareness.</span> It is <span style="color:var(--dark-blue);">consideration.</span></strong></p>
+    </div>
+  </div>
+
+  <!-- Declining Sales -->
+  <div class="vp auto rv">
+    <div class="vi" style="background:var(--yellow);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem;padding:4rem;">
+      <span style="font-family:var(--font-display);font-size:clamp(4rem,8vw,9rem);color:#fff;line-height:.88;letter-spacing:-.02em;text-align:center;">Declining<br>Sales.</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Declining Sales</span>
+      <h3 class="disp" style="color:var(--yellow);">Despite the recognition.</h3>
+      <p class="body">According to BEVNET Magazine, retail sales of Kool-Aid <strong>declined by 6.4%</strong> during the 52-week period ending in April 2025. In September 2025, Kraft Heinz also announced plans to separate parts of its business following nine consecutive quarters of year-over-year sales decline within its North American operations.</p>
+      <p class="body">The research revealed that Kool-Aid's challenge is not awareness. Consumers still recognize the brand immediately. Children still view the brand as fun and expressive. Parents still feel emotionally familiar with it. The problem is consideration.</p>
+    </div>
+  </div>
+
+  <!-- What Consumers Keep Saying: yellow bg, white text, light red pills -->
+  <div style="background:var(--white);padding:clamp(3rem,6vw,6rem) var(--pi);" class="rv">
+    <div style="max-width:var(--mw);margin:0 auto;">
+      <span style="font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#fff;display:block;margin-bottom:2rem;background:var(--yellow);width:fit-content;padding:6px 16px;border-radius:999px;">What Consumers Keep Saying</span>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;">
+        <div style="background:rgba(213,46,50,.1);border:1.5px solid rgba(213,46,50,.2);border-radius:14px;padding:1.2rem 1.6rem;"><p style="font-family:var(--font-body);font-size:1rem;font-weight:800;color:var(--red);margin:0;">Too much sugar</p></div>
+        <div style="background:rgba(213,46,50,.1);border:1.5px solid rgba(213,46,50,.2);border-radius:14px;padding:1.2rem 1.6rem;"><p style="font-family:var(--font-body);font-size:1rem;font-weight:800;color:var(--red);margin:0;">Artificial dyes</p></div>
+        <div style="background:rgba(213,46,50,.1);border:1.5px solid rgba(213,46,50,.2);border-radius:14px;padding:1.2rem 1.6rem;"><p style="font-family:var(--font-body);font-size:1rem;font-weight:800;color:var(--red);margin:0;">Perceptions of artificiality</p></div>
+        <div style="background:rgba(213,46,50,.1);border:1.5px solid rgba(213,46,50,.2);border-radius:14px;padding:1.2rem 1.6rem;"><p style="font-family:var(--font-body);font-size:1rem;font-weight:800;color:var(--red);margin:0;">Lower perceived quality compared to competing alternatives</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Challenge: full viewport, big question takes left col, paragraph below full width -->
+  <div class="ib bg-yellow rv" style="min-height:100svh;align-items:flex-start;padding-top:clamp(5rem,12vh,12rem);">
+    <div class="ib-deco" style="width:600px;height:600px;top:-220px;right:-200px;background:rgba(0,0,0,.04);"></div>
+    <div style="max-width:var(--mw);margin:0 auto;width:100%;position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(2rem,4vh,4rem);">
+      <span style="font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,0,0,.35);">Key Challenge</span>
+      <h2 style="font-family:var(--font-display);font-size:clamp(2.5rem,4.5vw,5rem);line-height:.92;letter-spacing:-.02em;color:#fff;max-width:100%;"><strong>How does Kool-Aid modernize parent consideration without losing personality?</strong></h2>
+      <p style="font-family:var(--font-body);font-size:clamp(.9rem,1.1vw,1.05rem);line-height:1.78;color:rgba(0,0,0,.7);max-width:100%;">The easiest solution would be to fully reposition Kool-Aid as a minimalist wellness-focused beverage brand, but removing Kool-Aid's bold, chaotic, and playful personality would push the brand closer to competitors like Capri Sun rather than strengthening differentiation against them. The opportunity therefore becomes finding a way to modernize Kool-Aid while preserving the emotional familiarity, participation, and shared everyday fun that consumers already associate with the brand.</p>
+    </div>
+  </div>
+
+  <!-- Campaign foundation: white bg, yellow bubble, blue Kool-Aid Your Way -->
+  <div class="closing rv" style="background:var(--white);">
+    <div class="closing-in">
+      <p style="font-family:var(--font-display);font-size:clamp(2rem,3.5vw,3.8rem);line-height:1.05;letter-spacing:-.02em;color:#fff;max-width:900px;padding:2.5rem 3rem;background:rgba(255,212,0,.5);border-radius:20px;border:2px solid rgba(255,212,0,.6);">This insight becomes the foundation for the campaign: <span style="color:var(--dark-blue);font-weight:800;">Kool-Aid Your Way.</span></p>
+    </div>
+  </div>
+
+</div>
+<!-- ═══════════════════════════════════════
+     BACKGROUND
+═══════════════════════════════════════ -->
+<div id="s-bg">
+
+  <!-- SECTION BANNER -->
+  <section class="sec-ban bg-blue">
+    <div class="sd" style="width:600px;height:600px;background:rgba(255,255,255,.04);top:-260px;right:-200px;"></div>
+    <div class="sd" style="width:220px;height:220px;background:rgba(255,212,0,.1);bottom:-80px;left:6%;"></div>
+    <div class="sec-ban-in">
+      <span class="sec-num" style="color:rgba(255,255,255,.4);">Part 01</span>
+      <h2 class="sec-ttl" style="color:#fff;">Back&shy;ground.</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.7);">Where Kool-Aid came from, who drinks it, and what they really think about it.</p>
+    </div>
+  </section>
+
+  <!-- SPLIT: Built on Familiarity -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://kidfriendlythingstodo.com/wp-content/uploads/2022/03/PicMonkey-Image-kool-aid-slushies.jpg" alt="Kool-Aid slushies"/>
+      <span class="vi-tag">Generations Deep</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Introduction</span>
+      <h3 class="disp">Built On Familiarity</h3>
+      <p class="body">Kool-Aid has existed within American households for generations as a symbol of familiarity and routine, commonly used during lunches, after-school snacks, family dinners, birthday parties, and everyday gatherings. The brand is remembered primarily through repetition and routine within everyday life. Parents who grew up drinking Kool-Aid continue purchasing it for their own households, while younger consumers still recognize the Kool-Aid Man immediately and associate the brand with fun, color, and playfulness.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">That familiarity has carried into newer generations despite increasing conversations surrounding sugar consumption, artificial ingredients, and healthier beverage alternatives. As nutritional awareness becomes more prominent within modern households, Kool-Aid's reputation surrounding sweetness and sugar has increasingly become part of the conversation surrounding the brand itself.</p>
+    </div>
+    <div class="split-card">
+      <p class="iq">"Kool-Aid's emotional value comes less from the product alone and more from the familiar routines and shared participation surrounding it."</p>
+      <p class="body">While Kool-Aid continues to maintain strong cultural recognition and emotional familiarity, consumers also associate the brand with sugar, artificiality, and excess. These contradictions shape the current perception of Kool-Aid and directly impact how the brand exists within modern households.</p>
+    </div>
+  </div>
+
+  <!-- INSIGHT BREAK: Shared Experience -->
+  <div class="ib bg-blue rv">
+    <div class="ib-deco" style="width:600px;height:600px;top:-220px;right:-200px;"></div>
+    <div class="ib-deco" style="width:300px;height:300px;bottom:-120px;left:-80px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Shared Experience</span>
+      <p class="ib-stmt">KOOL-AID ISN'T JUST A DRINK. IT'S A <span class="acc-yellow">SHARED</span> EXPERIENCE.</p>
+      <p class="ib-body">Kool-Aid's emotional value comes less from the product alone and more from the familiar routines and shared participation surrounding it. This emotional positioning separates Kool-Aid from brands centered around functionality or performance. The brand's appeal comes from the feeling attached to the experience rather than the technical benefits of the product itself.</p>
+    </div>
+  </div>
+
+  <!-- Core Essence image + first card, then split row -->
+  <div class="vp fl auto rv">
+    <div class="vi">
+      <img src="https://t4.ftcdn.net/jpg/01/71/94/77/360_F_171947753_jI2NCXjEGNscOaYhV0wvPv4vFSDnnwUM.jpg" alt="Kids having fun"/>
+      <span class="vi-tag">Everyday Rituals</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Core Essence</span>
+      <h3 class="disp">Shared Everyday Fun</h3>
+      <p class="body">Kool-Aid's identity is built around simple moments of enjoyment that happen within everyday life. The brand exists within ordinary routines rather than special occasions alone. While many consumers strongly associate Kool-Aid with summer nostalgia, research and survey responses suggest that active users treat it more as a household staple than an occasional product. Consumers described purchasing packets every few weeks or every month and using Kool-Aid regularly for lunches, dinners, gatherings, or after-school drinks.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">The word "everyday" becomes important because it reflects how naturally the product fits into household routines. Kool-Aid is not positioned as something exclusive or elevated. Its appeal comes from its accessibility and familiarity. It is simple, recognizable, and easy to incorporate into daily life.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">The word "shared" is equally important because Kool-Aid rarely functions as an individualized experience. The product is often prepared for groups, shared among family members, or consumed during communal moments. Even the process of preparing Kool-Aid choosing flavors, pouring the powder, adding sugar, and mixing the drink becomes a small household ritual tied to the experience itself.</p>
+    </div>
+  </div>
+
+  <!-- Positioning Statement two text columns, no image -->
+  <div class="vp rv">
+    <div class="vt" style="background:rgba(0,86,164,.03);border-right:1.5px solid rgba(0,86,164,.06);">
+      <span class="tag tg-blue">Positioning Statement</span>
+      <div class="pos-blk">
+        <p class="pos-txt">For children and millennial family households seeking simple and affordable moments of enjoyment, Kool-Aid is the only brand that delivers shared everyday fun through playful flavor, familiar rituals, and participation.</p>
+      </div>
+    </div>
+    <div class="vt">
+      <p class="body">This positioning reflects the role Kool-Aid currently occupies within households. The brand's strength comes from its accessibility and emotional familiarity. The phrase "shared everyday fun" reinforces the idea that Kool-Aid exists within routine moments rather than isolated experiences.</p>
+    </div>
+  </div>
+
+  <!-- STMT CARD: Key Target big statement full viewport -->
+  <div class="stmt-card bg-blue rv">
+    <div class="ib-deco" style="width:500px;height:500px;top:-180px;right:-160px;"></div>
+    <div class="stmt-card-in">
+      <span class="stmt-super" style="color:rgba(255,255,255,.4);">Key Target</span>
+      <p class="stmt-big" style="color:#fff;">
+        <span class="acc-yellow">Children</span> in family households who seek playful moments of refreshment, enjoyment, and <span class="acc-yellow">shared fun</span> within their everyday routines.
+      </p>
+    </div>
+  </div>
+
+  <!-- Key Target detail image + first card, then split row -->
+  <div class="vp fl auto rv">
+    <div class="vi">
+      <img src="https://kidssmilenj.com/wp-content/uploads/sites/30/2025/02/dr-dawn-forbes_309744057-850x810-OPT.jpg" alt="Kids smiling"/>
+      <span class="vi-tag">Key Target</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Key Target</span>
+      <h3 class="disp">Kids Come First</h3>
+      <p class="body">Kool-Aid continues to maintain strong emotional relevance among children despite being a legacy brand. Survey responses from children between the ages of eight and thirteen showed immediate recognition of the Kool-Aid Man and positive emotional associations with the brand overall. Children described Kool-Aid as fun, colorful, and enjoyable rather than outdated.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">Interestingly, while younger audiences recognized the mascot itself, most did not recognize the "Oh Yeah" slogan unprompted. This suggests that the visual identity of the brand currently carries stronger cultural recognition than its verbal identity. The Kool-Aid Man remains one of the brand's strongest assets because he continues to communicate the playful personality of the brand visually and immediately.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">Children also strongly associated Kool-Aid with enjoyment and excitement. Commercials featuring children interacting with the Kool-Aid Man reinforce the idea that Kool-Aid is designed to amplify fun moments within the household. The brand consistently positions itself around smiles, playfulness, and enjoyment rather than utility or functionality.</p>
+    </div>
+  </div>
+
+  <!-- INSIGHT BREAK: Parental Health -->
+  <div class="ib bg-blue rv">
+    <div class="ib-deco" style="width:500px;height:500px;bottom:-180px;right:-160px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Key Target Insight</span>
+      <p class="ib-stmt">CHILDREN'S PERCEPTIONS ARE SHAPED BY <span class="acc-yellow">PARENTAL HEALTH</span> CONSCIOUSNESS.</p>
+      <p class="ib-body">Children still perceive Kool-Aid as fun and culturally relevant, even as parents become more cautious about nutrition and sugar consumption. One of the clearest patterns observed throughout qualitative responses was the level of influence parents had over children's attitudes toward the product. In households where parents expressed concerns surrounding sugar or artificial ingredients, children often repeated those concerns themselves. In households where parents were less restrictive, children maintained overwhelmingly positive perceptions of the brand. This suggests that the primary challenge facing Kool-Aid may not be emotional relevance among younger consumers, but parental permission and comfort surrounding regular consumption.</p>
+    </div>
+  </div>
+
+  <!-- STMT CARD: Secondary Target -->
+  <div class="stmt-card bg-blue rv">
+    <div class="ib-deco" style="width:400px;height:400px;bottom:-140px;left:-120px;"></div>
+    <div class="stmt-card-in">
+      <span class="stmt-super" style="color:rgba(255,255,255,.4);">Secondary Target</span>
+      <p class="stmt-big" style="color:#fff;">
+        <span class="acc-yellow">Millennial parents</span> who grew up with Kool-Aid and continue purchasing it because of <span class="acc-yellow">familiarity</span>, <span class="acc-yellow">affordability</span>, convenience, and emotional household recognition.
+      </p>
+    </div>
+  </div>
+
+  <!-- Secondary Target image + first card, then split row -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://images.unsplash.com/photo-1484665754804-74b091211472?w=800&q=80" alt="Parent with child at home"/>
+      <span class="vi-tag">Secondary Target</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Secondary Target</span>
+      <h3 class="disp">Millennial Parents</h3>
+      <p class="body">Simmons data showed particularly strong usage among adults between ages twenty-five and forty-four, especially within homes containing children. This suggests that many current purchasers are parents who already possess strong familiarity with the brand through childhood exposure.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">For these consumers, Kool-Aid behaves less as a novelty and more as a recognizable household staple. Many survey participants described continuing to purchase Kool-Aid because it remained affordable, convenient, and emotionally familiar. Even consumers who criticized the product's nutritional value often still described positive childhood memories associated with it.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">The average Kool-Aid household income was approximately $59,594, with most consumers earning under $75,000 annually. These households were more likely to prioritize affordability, practical purchasing decisions, and day-to-day budgeting over premium or lifestyle-oriented purchases. Consumers also described purchasing Kool-Aid regularly in packet form every few weeks or every month, reinforcing the idea that Kool-Aid functions more as a household staple than an occasional treat.</p>
+    </div>
+  </div>
+
+  <!-- INSIGHT BREAK: Affordable Household -->
+  <div class="ib bg-blue rv">
+    <div class="ib-deco" style="width:400px;height:400px;top:-130px;right:-100px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Secondary Target Insight</span>
+      <p class="ib-stmt">FOR MANY MILLENNIAL PARENTS, KOOL-AID REPRESENTS A <span class="acc-yellow">FAMILIAR AND AFFORDABLE</span> HOUSEHOLD.</p>
+      <p class="ib-body">This explains why consumers continue purchasing the product despite acknowledging concerns surrounding quality or sugar content.</p>
+    </div>
+  </div>
+
+  <!-- Brand Loyalty image + first card, then split row -->
+  <div class="vp fl auto rv">
+    <div class="vi" style="background:#dceeff;">
+      <img src="https://static.wikia.nocookie.net/adventures-of-chris-and-tifa/images/b/b3/KoolAidMan.png/revision/latest?cb=20250724002130" alt="Kool-Aid Man" style="object-fit:contain;padding:3rem;"/>
+      <span class="vi-tag">Brand Loyalty</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Brand Equity</span>
+      <h3 class="disp">Brand Loyalty</h3>
+      <p class="body">Kool-Aid's loyalty is built primarily through familiarity and habitual purchasing behavior. Many consumers continue buying the brand because it has remained present throughout different stages of their life. Consumers described recognizing the product instantly, growing up with it, and continuing to purchase it for their own households because it felt familiar and dependable.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">At the same time, this loyalty is not entirely secure. Consumers increasingly compare Kool-Aid against healthier alternatives, lower-sugar products, or more convenient ready-made beverages. Some participants described reducing consumption over time because of growing health concerns while still maintaining positive emotional associations with the brand itself.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">This creates a unique form of loyalty where consumers may emotionally value the brand while simultaneously questioning aspects of the product.</p>
+    </div>
+  </div>
+
+  <!-- PANEL: Perceived Quality image L, text R -->
+  <div class="vp rv">
+    <div class="vi">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnmtTrmjLnEHRDOh7OkmCa5JFuPi1XP0uC2w&s" alt="Tubi skit"/>
+      <span class="vi-tag">Perceived Quality</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Perceived Quality</span>
+      <h3 class="disp">Complicated Territory</h3>
+      <p class="body">Perceived quality emerged as one of the most complicated aspects of the Kool-Aid brand. Survey participants consistently associated the brand with sugar, sweetness, artificiality, and powder. When asked to provide words associated with Kool-Aid, respondents repeatedly used terms such as:</p>
+      <div class="pills">
+        <span class="pill p-bad">sugar</span>
+        <span class="pill p-bad">sweet</span>
+        <span class="pill p-bad">fake</span>
+        <span class="pill p-good">powder</span>
+        <span class="pill p-bad">calories</span>
+        <span class="pill p-bad">red</span>
+      </div>
+      <p class="body">These associations appeared unprompted across multiple responses, suggesting that sweetness and artificiality are deeply embedded within consumer perception of the brand.</p>
+    </div>
+  </div>
+
+  <!-- TWO-COL: Perceived Quality continued -->
+  <div class="twocol rv">
+    <div class="twocol-in">
+      <span class="tag tg-blue">Perceived Quality continued</span>
+      <div class="twocol-grid">
+        <div style="display:flex;flex-direction:column;gap:1.2rem;">
+          <p class="body">Several respondents directly questioned the nutritional value of Kool-Aid, referring to it as "fake juice" or associating it with excessive sugar consumption. At the same time, many of these same consumers still described the brand positively overall, demonstrating the complicated emotional relationship consumers have with Kool-Aid.</p>
+          <p class="body">Kool-Aid's strongest associations with sweetness and sugar simultaneously contribute to both its memorability and its perceived quality issues.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1.2rem;">
+          <p class="body">This perception has also expanded into internet culture itself. Social media posts and online jokes frequently exaggerate the amount of sugar used when preparing Kool-Aid. One Tubi skit described Kool-Aid as "90% sugar, 10% water," while online comments continued the joke by encouraging even more sugar to be added.</p>
+          <p class="body">In another widely circulated interview, Nicki Minaj described preferring Kool-Aid "if it's red and not watered down," emphasizing adding "a lot" of sugar when preparing it. These cultural references demonstrate how sugar has become embedded into the larger identity of the brand rather than remaining simply a nutritional concern.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STMT CARD: Brand Associations -->
+  <div class="stmt-card bg-blue rv">
+    <div class="ib-deco" style="width:450px;height:450px;bottom:-160px;right:-140px;"></div>
+    <div class="stmt-card-in">
+      <span class="stmt-super" style="color:rgba(255,255,255,.4);">Brand Associations</span>
+      <p class="stmt-big" style="color:#fff;">
+        KOOL-AID'S STRONGEST ASSOCIATIONS ARE <span class="acc-yellow">MEMORABLE, RECOGNIZABLE,</span> AND DEEPLY TIED TO CHILDHOOD.
+      </p>
+    </div>
+  </div>
+
+  <!-- PANEL: Brand Associations detail text L (flip), red panel R -->
+  <div class="vp fl rv">
+    <div class="vi" style="background:var(--red);display:flex;align-items:center;justify-content:center;">
+      <span style="font-family:var(--font-display);font-size:clamp(8rem,18vw,18rem);color:#fff;letter-spacing:-.04em;line-height:1;user-select:none;">RED</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Brand Associations</span>
+      <h3 class="disp">What People Remember</h3>
+      <p class="body">Kool-Aid maintains extremely strong brand recognition across generations. The strongest recurring associations included:</p>
+      <div class="assocs">
+        <span class="apill">the Kool-Aid Man</span>
+        <span class="apill">the color red</span>
+        <span class="apill">sugar</span>
+        <span class="apill">fun</span>
+        <span class="apill">"Oh Yeah"</span>
+      </div>
+      <p class="body">Among these associations, the Kool-Aid Man remains the brand's most recognizable and culturally durable asset. Both adults and children recognized the mascot immediately, even when other aspects of the brand were less familiar. This suggests that the character itself continues carrying strong emotional equity for the brand.</p>
+      <p class="body">The color red also repeatedly appeared throughout survey responses and internet references. Consumers often specifically referenced red Kool-Aid rather than the product generally. This demonstrates how certain visual and sensory associations have become deeply tied to the identity of the brand itself.</p>
+    </div>
+  </div>
+
+  <!-- INSIGHT BREAK: Final Background -->
+  <div class="ib bg-blue rv">
+    <div class="ib-deco" style="width:500px;height:500px;bottom:-180px;right:-160px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Brand Associations Insight</span>
+      <p class="ib-stmt">KOOL-AID REMAINS FAMILIAR, BUT THE <span class="acc-yellow">MEANINGS</span> ATTACHED TO THAT FAMILIARITY ARE BEGINNING TO SHIFT.</p>
+      <p class="ib-body">At the same time, many of these associations are increasingly accompanied by conversations surrounding sugar and artificiality. This creates one of the brand's most important modern tensions. Kool-Aid remains highly recognizable and emotionally familiar, but the meanings attached to that familiarity are beginning to shift.</p>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing rv">
+    <div class="closing-in">
+      <p class="closing-q">The challenge moving forward is determining how to modernize <em style="color:var(--red);font-style:normal;font-weight:800;">perception</em> while preserving the shared everyday <em style="color:var(--red);font-style:normal;font-weight:800;">fun</em> that continues to define the brand.</p>
+    </div>
+  </div>
+
+  <!-- ═══ PART 2: SEGMENTATION ═══ -->
+  <section class="sub-ban bg-blue">
+    <div class="sd" style="width:400px;height:400px;background:rgba(255,255,255,.04);top:-160px;right:-120px;"></div>
+    <div class="sub-ban-in">
+      <span class="sec-num" style="color:rgba(255,255,255,.4);">Part 02 Background</span>
+      <h2 class="sub-ttl" style="color:#fff;">Segmentation.</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.7);">The children's beverage category has shifted. Brands no longer compete only on taste or price they compete on parental trust, convenience, emotional familiarity, and perceived quality.</p>
+    </div>
+  </section>
+
+  <!-- Category overview two text columns, no image -->
+  <div class="vp rv">
+    <div class="vt" style="background:rgba(0,86,164,.03);border-right:1.5px solid rgba(0,86,164,.06);">
+      <span class="tag tg-blue">Segmenting the Category</span>
+      <h3 class="disp">A Category Under Pressure</h3>
+      <p class="body">The children's beverage category has shifted significantly over the past several years. Parents have become increasingly conscious of sugar, artificial ingredients, and nutritional value, while children continue gravitating toward brands that feel fun, recognizable, and emotionally engaging.</p>
+      <p class="body">Brands within the category are no longer competing only on taste or price. They are competing on parental trust, convenience, emotional familiarity, and perceived quality.</p>
+    </div>
+    <div class="vt">
+      <p class="disp" style="font-size:clamp(1.8rem,3vw,3.2rem);color:var(--dark-blue);line-height:1.05;">Kool-Aid still owns <span style="color:var(--red);">shared fun.</span> Competing brands increasingly own <span style="color:var(--red);">parent approval.</span></p>
+      <p class="body">Kool-Aid currently occupies a complicated position within this category. The brand maintains extremely high recognition and emotional familiarity across generations, but increasing health consciousness has begun changing the way many households perceive the product.</p>
+    </div>
+  </div>
+
+  <!-- TWO-COL: Emotional territories table -->
+  <div class="twocol rv">
+    <div class="twocol-in">
+      <span class="tag tg-blue" style="margin-bottom:1.5rem;display:inline-block;">Emotional Territories Owned by Competitors</span>
+      <p class="body" style="margin-bottom:1.5rem;">Each major beverage brand currently owns a different emotional role within the household.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Brand</th><th>Emotional Territory</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kool-Aid</strong></td><td>Shared everyday fun</td></tr>
+            <tr><td>Capri Sun</td><td>Convenient parent-approved fun</td></tr>
+            <tr><td>Gatorade</td><td>Functional hydration and performance</td></tr>
+            <tr><td>Hawaiian Punch</td><td>Sweet playful indulgence</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:2rem;">
+        <p class="body" style="max-width:100%;">Kool-Aid's emotional territory is built around familiarity, participation, and routine household enjoyment tied to lunches, after-school drinks, gatherings, and everyday family moments. Capri Sun occupies a very similar family-oriented space but emphasizes convenience, portability, and simpler ingredients, allowing it to align more closely with modern parental expectations. Gatorade functions within a separate emotional territory centered around hydration, sports, and performance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSIGHT BREAK: Affordability -->
+  <div class="ib bg-blue rv">
+    <div class="ib-deco" style="width:500px;height:500px;top:-200px;right:-180px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Price Segmentation Insight</span>
+      <p class="ib-stmt"><span class="acc-yellow">AFFORDABILITY</span> REMAINS ONE OF KOOL-AID'S GREATEST STRENGTHS, BUT LOW PERCEIVED QUALITY INCREASINGLY WEAKENS THAT ADVANTAGE.</p>
+      <p class="ib-body">Kool-Aid consumers strongly skew toward practical household purchasing behavior. Most households earned under $75,000 annually, with a median household income of approximately $59,594 among unsweetened users. Consumers were more likely to prioritize affordability, day-to-day budgeting, and practical purchasing decisions over premium or lifestyle-oriented products. Importantly, consumers did not necessarily describe Kool-Aid's affordability negatively. Many viewed it as accessible, familiar, and easy to keep within the household regularly. Packet-based purchasing reinforced this behavior, with many consumers describing repeat purchases every few weeks or monthly. Capri Sun serves a similar family audience but benefits from stronger perceived quality because of its convenience and ingredient messaging. Gatorade, meanwhile, appeals to a more mainstream middle-class audience with a significantly higher median household income of approximately $81,157.</p>
+    </div>
+  </div>
+
+  <!-- Lifestyle Segmentation image + first card, then split row -->
+  <div class="vp fl auto rv">
+    <div class="vi">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Caprisun_logo.png" alt="Capri Sun" style="object-fit:contain;padding:3rem;background:#fff;"/>
+      <span class="vi-tag">Lifestyle Segmentation</span>
+    </div>
+    <div class="vt" style="background:#f5f8ff;">
+      <span class="tag tg-blue">Lifestyle and Behavioral Segmentation</span>
+      <h3 class="disp">Same Routines, Different Roles</h3>
+      <p class="body">Kool-Aid and Capri Sun compete for the same family routines, while Gatorade serves entirely different consumption occasions. Kool-Aid consumers strongly associated the product with school lunches, after-school drinks, family dinners, gatherings, and routine household use. The brand behaves more like a household staple than an occasional product.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">Capri Sun consumers shared many of these same behaviors, particularly within lunchbox culture and family-oriented purchasing. However, Capri Sun's pouch format and convenience-based identity allow it to fit more naturally into fast-paced family routines.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">Gatorade consumers behaved differently. Their purchasing behavior aligned more closely with sports, hydration, exercise, performance, and active lifestyles. This distinction becomes especially important as Kool-Aid attempts to expand further into hydration and electrolyte-focused products.</p>
+    </div>
+  </div>
+
+  <!-- INSIGHT BREAK: Strongest competitor -->
+  <div class="ib bg-blue rv">
+    <div class="ib-deco" style="width:450px;height:450px;bottom:-160px;left:-140px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Comparative Consumer Analysis Insight</span>
+      <p class="ib-stmt">KOOL-AID'S STRONGEST COMPETITOR IS <span class="acc-yellow">CAPRI SUN</span> BECAUSE BOTH BRANDS TARGET THE SAME HOUSEHOLD OCCASIONS.</p>
+      <p class="ib-body">Both Kool-Aid and Capri Sun strongly penetrate family households, appeal to children, function as affordable children's beverages, and maintain strong lunch and snack associations. However, the perception surrounding each brand differs significantly. Kool-Aid is strongly associated with sugar, sweetness, powder packets, artificiality, and nostalgic familiarity. Capri Sun is more strongly associated with convenience, portability, simpler ingredients, and parent reassurance. This difference in perception creates one of the most important tensions within the category.</p>
+    </div>
+  </div>
+
+  <!-- TWO-COL: Y&R Evaluator table -->
+  <div class="twocol rv">
+    <div class="twocol-in">
+      <span class="tag tg-blue" style="margin-bottom:1.5rem;display:inline-block;">Y&R Brand Asset Valuator</span>
+      <p class="body" style="margin-bottom:1.5rem;">Kool-Aid maintains strong brand recognition and relevance, but weaker esteem because of perceived quality concerns surrounding sugar and artificiality. The Young and Rubicam Brand Asset Valuator measures brands across differentiation, relevance, esteem, and knowledge.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Brand</th><th>Differentiation</th><th>Relevance</th><th>Esteem</th><th>Knowledge</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kool-Aid</strong></td><td>7</td><td>7</td><td>5</td><td>9</td></tr>
+            <tr><td>Capri Sun</td><td>8</td><td>8</td><td>8</td><td>9</td></tr>
+            <tr><td>Gatorade</td><td>9</td><td>8</td><td>8</td><td>10</td></tr>
+            <tr><td>Hawaiian Punch</td><td>6</td><td>6</td><td>5</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:2rem;">
+        <p class="body" style="max-width:100%;">Kool-Aid maintains extremely high knowledge because of its long cultural presence, recognizable mascot, and strong household familiarity. However, esteem is significantly lower because consumers increasingly associate the brand with excessive sugar and artificial ingredients. Capri Sun balances both high relevance and high esteem by combining child-oriented fun with parent-facing ingredient reassurance. Gatorade maintains the strongest differentiation because consumers clearly associate the brand with hydration and performance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSIGHT BREAK: Not losing awareness -->
+  <div class="ib bg-blue rv">
+    <div class="ib-deco" style="width:500px;height:500px;top:-200px;right:-180px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Cannibalization Insight</span>
+      <p class="ib-stmt">KOOL-AID IS NOT LOSING <span class="acc-yellow">AWARENESS.</span> IT IS LOSING <span class="acc-yellow">PARENTAL CONFIDENCE.</span></p>
+      <p class="ib-body">Most consumers surveyed who referenced competing brands mentioned Capri Sun directly. This repeated comparison suggests that consumers naturally place the two brands within the same mental category. The key difference is that Capri Sun currently aligns more closely with modern parental expectations surrounding ingredients, portability, and convenience. Kool-Aid still maintains stronger emotional familiarity and household participation, but increasing concerns surrounding sugar and artificiality continue weakening parent confidence surrounding regular use. Kool-Aid's issue is not cultural irrelevance. Consumers still recognize the brand immediately and continue associating it with fun, familiarity, and childhood. The challenge is rebuilding modern trust without losing the shared everyday fun that continues to define the brand emotionally.</p>
+    </div>
+  </div>
+
+</div><!-- /s-bg -->
+
+
+<!-- PERSONALITY / IDENTITY STRUCTURE -->
+<div id="s-pe">
+  <!-- FULL-HEIGHT Identity section banner -->
+  <section class="sec-ban bg-purple">
+    <div class="sd" style="width:500px;height:500px;background:rgba(255,255,255,.05);top:-200px;left:-180px;"></div>
+    <div class="sec-ban-in">
+      <span class="sec-num" style="color:rgba(255,255,255,.4);">Part 03</span>
+      <h2 class="sec-ttl" style="color:#fff;">Iden&shy;tity.</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.7);">Identity, culture, and the emotional meaning behind the most recognizable pitcher in America.</p>
+    </div>
+  </section>
+
+  <!-- Intro paragraph full width -->
+  <div class="rv" style="padding:clamp(3rem,6vw,6rem) var(--pi);">
+    <div style="max-width:var(--mw);margin:0 auto;">
+      <p class="body" style="max-width:100%;font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.75;">Kool-Aid's identity is built around familiarity, playfulness, and participation. The brand is highly recognizable across generations because of its strong visual identity, emotional accessibility, and long-standing cultural presence. At the same time, many of the same traits that make the brand memorable also contribute to growing concerns surrounding sugar and perceived quality. Understanding which parts of the identity should evolve and which should remain becomes important moving forward.</p>
+    </div>
+  </div>
+
+  <!-- Four identity dimensions: Brand as Product / Org / Person / Symbol -->
+  <!-- Each as a vp panel -->
+
+  <!-- Brand as a Product -->
+  <div class="vp rv">
+    <div class="vi" style="background:#1a0a2e;">
+      <img src="https://m.media-amazon.com/images/I/81i-+GTikPL.jpg" alt="Kool-Aid powder packets" style="object-fit:cover;"/>
+      <span class="vi-tag">Brand as a Product</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-purple">Insight</span>
+      <p class="body" style="font-style:italic;font-size:1.05rem;">Kool-Aid's strongest value comes from emotional familiarity and shared participation rather than perceived product quality.</p>
+      <p class="body">Kool-Aid functions as an affordable powdered drink associated with family households, lunches, gatherings, after-school drinks, and everyday routines. The product is valued for accessibility, quantity, and familiarity. Consumers understand they are getting a large amount of product for a low price.</p>
+    </div>
+  </div>
+
+  <!-- Brand as an Organization -->
+  <div class="vp fl rv">
+    <div class="vi" style="background:var(--purple);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;padding:4rem;">
+      <span style="font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);">Identity Dimension</span>
+      <span style="font-family:var(--font-display);font-size:clamp(3rem,7vw,7rem);color:#fff;line-height:.9;letter-spacing:-.02em;text-align:center;">Brand as an<br><span style="color:var(--yellow);">Organization</span></span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Insight</span>
+      <p class="body" style="font-style:italic;font-size:1.05rem;">Kool-Aid's organizational identity is built around affordability, accessibility, and simplicity for everyday family households.</p>
+      <p class="body">Kool-Aid is positioned as a broadly accessible family brand. The product is inexpensive, easy to prepare, widely available, and designed for repeat household use. Bright colors, bold visuals, large typography, playful commercials, and recognizable slogans make the brand easy for both children and parents to understand immediately. The brand does not position itself as sophisticated or premium. It positions itself as approachable, familiar, and fun.</p>
+    </div>
+  </div>
+
+  <!-- Brand as a Person -->
+  <div class="vp rv">
+    <div class="vi" style="background:var(--purple);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;padding:4rem;">
+      <span style="font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);">Identity Dimension</span>
+      <span style="font-family:var(--font-display);font-size:clamp(3rem,7vw,7rem);color:#fff;line-height:.9;letter-spacing:-.02em;text-align:center;">Brand as a<br><span style="color:var(--yellow);">Person</span></span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Insight</span>
+      <p class="body" style="font-style:italic;font-size:1.05rem;">If Kool-Aid were a person, it would be loud, playful, expressive, and socially outgoing.</p>
+      <p class="body">Kool-Aid's personality is energetic and exaggerated. The brand revolves around boldness, chaos, and fun. The Kool-Aid Man embodies this identity directly his wall-breaking entrances and loud personality reinforce the idea that Kool-Aid exists to create excitement and shared enjoyment. Consumers engage with Kool-Aid emotionally rather than aspirationally. The brand feels familiar and playful instead of polished or sophisticated.</p>
+    </div>
+  </div>
+
+  <!-- Brand as a Symbol -->
+  <div class="vp fl rv">
+    <div class="vi" style="background:#0a0a1a;overflow:hidden;position:relative;">
+      <img src="https://www.13deals.com/images/products/KoolAidManCling_003.jpg" alt="Kool-Aid Man breaking through wall" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.22;"/>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem;padding:4rem;z-index:2;">
+        <span style="font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);">Identity Dimension</span>
+        <span style="font-family:var(--font-display);font-size:clamp(3rem,7vw,7rem);color:#fff;line-height:.9;letter-spacing:-.02em;text-align:center;">Brand as a<br><span style="color:var(--yellow);">Symbol</span></span>
+      </div>
+    </div>
+    <div class="vt">
+      <span class="tag tg-blue">Insight</span>
+      <p class="body" style="font-style:italic;font-size:1.05rem;">The Kool-Aid Man remains the brand's strongest and most recognizable symbol.</p>
+      <p class="body">The brand's strongest symbolic assets include the Kool-Aid Man, the color red, "Oh Yeah," wall-breaking imagery, and childhood nostalgia. Even younger audiences who did not recognize the slogan still recognized the mascot immediately. Kool-Aid's long cultural history continues appearing throughout internet culture, celebrity interviews, memes, and entertainment media, reinforcing strong recognition across generations.</p>
+    </div>
+  </div>
+
+  <!-- Extended Identities flip cards -->
+  <div class="twocol rv" style="min-height:auto;background:rgba(118,60,187,.03);border-top:1.5px solid rgba(118,60,187,.08);">
+    <div class="twocol-in">
+      <span class="tag tg-purple" style="margin-bottom:1.5rem;display:inline-block;">Extended Identities That Should Be Maintained</span>
+      <p class="body" style="margin-bottom:3rem;max-width:70ch;">Kool-Aid's strongest long-term assets should be maintained because they are the main drivers of recognition, emotional familiarity, and cultural memorability.</p>
+
+      <!-- Flip cards row -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;margin-bottom:3rem;">
+
+        <!-- Card 1: Kool-Aid Man -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front" style="background:var(--dark-blue);">
+              <span class="flip-label">The Kool-Aid Man</span>
+              <span class="flip-hint">tap to flip</span>
+            </div>
+            <div class="flip-back" style="background:var(--dark-blue);">
+              <p>Instantly recognized by both adults and children.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Shared Participation -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front" style="background:var(--red);">
+              <span class="flip-label">Shared Participation</span>
+              <span class="flip-hint">tap to flip</span>
+            </div>
+            <div class="flip-back" style="background:var(--red);">
+              <p>Customizing reinforces family interaction and shared routines.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Accessibility & Affordability -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front" style="background:var(--purple);">
+              <span class="flip-label">Accessibility & Affordability</span>
+              <span class="flip-hint">tap to flip</span>
+            </div>
+            <div class="flip-back" style="background:var(--purple);">
+              <p>Practical and accessible to families at any budget.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Playful Personality -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front" style="background:var(--orange);">
+              <span class="flip-label">Playful Personality</span>
+              <span class="flip-hint">tap to flip</span>
+            </div>
+            <div class="flip-back" style="background:var(--orange);">
+              <p>Loud, expressive, and humorous.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Cultural Familiarity -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front" style="background:#1a7a3c;">
+              <span class="flip-label">Cultural Familiarity</span>
+              <span class="flip-hint">tap to flip</span>
+            </div>
+            <div class="flip-back" style="background:#1a7a3c;">
+              <p>Decades in households, memes, and pop culture reinforce nostalgia and multi-generational recognition.</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /flip cards row -->
+
+      <!-- Concluding paragraph full width -->
+      <p class="body" style="max-width:100%;font-size:clamp(.95rem,1.05vw,1.05rem);line-height:1.8;padding-top:2rem;border-top:1.5px solid rgba(118,60,187,.12);">These identity elements are the foundation of Kool-Aid's recognizability and long-term cultural presence. The Kool-Aid Man, playful personality, affordability, and shared preparation rituals are what consumers continue remembering and associating with the brand across generations. While perceptions surrounding quality and health may need to modernize, removing these core identity traits would strip away much of the familiarity and emotional recognition that currently keeps Kool-Aid culturally relevant.</p>
+    </div>
+  </div>
+
+
+  <!-- PERSONALITY sub-banner (smaller, like Segmentation) -->
+  <section class="sub-ban bg-purple" id="s-pe-personality">
+    <div class="sd" style="width:350px;height:350px;background:rgba(255,255,255,.05);top:-140px;right:-100px;"></div>
+    <div class="sub-ban-in">
+      <span class="sec-num" style="color:rgba(255,255,255,.4);">Part 03 Identity</span>
+      <h2 class="sub-ttl" style="color:#fff;">Person&shy;ality.</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.7);margin-top:1.2rem;">The personality behind the pitcher.</p>
+    </div>
+  </section>
+
+  <!-- Intro full width bold opener -->
+  <div class="ib bg-purple rv">
+    <div class="ib-deco" style="width:600px;height:600px;top:-200px;right:-180px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Overview</span>
+      <p class="ib-stmt">KOOL-AID'S PERSONALITY TURNS THE PRODUCT INTO <span class="acc-yellow">PART OF THE FUN.</span></p>
+      <p class="ib-body">Kool-Aid's personality is built around emotional energy. The brand feels playful, colorful, exaggerated, loud, and expressive in a way that immediately stands out within the beverage category. From the Kool-Aid Man crashing through walls to bright flavor names like Sharkleberry Fin and Tropical Punch, the brand has historically embraced humor, chaos, movement, and fun. Consumers do not simply recognize Kool-Aid visually they remember how the brand feels.</p>
+    </div>
+  </div>
+
+  <!-- BPS Personality Dimensions sincerity + excitement split -->
+  <div class="vp rv">
+    <div class="vt" style="background:rgba(118,60,187,.03);border-right:1.5px solid rgba(118,60,187,.08);">
+      <span class="tag tg-purple">Primary Personality Factor</span>
+      <h3 class="disp">Sincerity</h3>
+      <p class="body" style="font-style:italic;color:#666;">Warm, familiar, family-centered.</p>
+      <p class="body">Kool-Aid's sincerity comes from familiarity and repetition inside family life. Parents associate Kool-Aid with childhood routines, after-school moments, family gatherings, and memories growing up. Even respondents critical of the ingredients still spoke about the brand with emotional recognition and nostalgia.</p>
+      <p class="body">That familiarity appears through family-centered commercials, shared preparation rituals, accessible pricing, and everyday household use building emotional continuity across generations.</p>
+      <p class="iq">"Kool-Aid feels emotionally familiar because it became part of everyday routines rather than occasional consumption."</p>
+    </div>
+    <div class="vt">
+      <span class="tag tg-purple">Secondary Personality Factor</span>
+      <h3 class="disp" style="color:var(--purple);">Excitement</h3>
+      <p class="body" style="font-style:italic;color:#666;">Expressive, playful, energetic.</p>
+      <p class="body">Excitement is what makes Kool-Aid visually recognizable and culturally memorable. The brand embraces exaggerated movement, bright color, humor, and visual chaos in ways that feel immediately recognizable even to younger audiences.</p>
+      <p class="body">The Kool-Aid Man is the clearest embodiment. He does not quietly introduce the product he crashes into scenes, interrupts moments, and transforms ordinary situations into exaggerated fun.</p>
+      <p class="iq">"Kool-Aid's excitement comes from interaction and movement rather than trendiness alone."</p>
+    </div>
+  </div>
+
+  <!-- Personality Model: Functional Benefit + Relationship Basis -->
+  <div class="vp fl rv">
+    <div class="vi" style="background:#111;">
+      <img src="https://i.ytimg.com/vi/0pffkXLWnu8/sddefault.jpg" alt="More smiles per gallon" style="object-fit:contain;"/>
+      <span class="vi-tag">Personality Model</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-purple">Functional Benefit Model</span>
+      <h3 class="disp" style="color:var(--purple);">"More smiles per gallon."</h3>
+      <p class="body">Kool-Aid's personality directly reinforces its functional benefit: affordability and abundance. The pitcher visually communicates quantity, sharing, and accessibility a small amount of product creates a large amount of drink, making Kool-Aid feel practical for family households while still emotionally expressive.</p>
+      <p class="body">The personality gives emotional life to affordability rather than hiding it. Research showed affordability remains one of the strongest reasons consumers continue purchasing Kool-Aid regularly, especially within larger family households.</p>
+    </div>
+  </div>
+
+  <!-- Relationship Basis Model -->
+  <div class="split rv">
+    <div class="split-card" style="background:rgba(118,60,187,.04);">
+      <span class="tag tg-purple">Relationship Basis Model</span>
+      <h3 class="subh">Kool-Aid behaves like a family tradition.</h3>
+      <p class="body">The relationship consumers have with Kool-Aid is built through repetition, memory, and participation. Consumers describe Kool-Aid through experiences rather than product attributes alone making it with family, mixing it differently, drinking it after school, seeing the Kool-Aid Man in commercials.</p>
+      <p class="iq">"Kool-Aid's emotional relationship is built through participation."</p>
+    </div>
+    <div class="split-card">
+      <p class="body">That participation becomes one of the most important distinctions between Kool-Aid and competing family beverage brands. While Capri Sun and other competitors offer convenience, Kool-Aid asks the consumer to be part of the process choosing flavors, mixing, customizing, and sharing. That interaction creates a different kind of emotional ownership that ready-made alternatives cannot replicate.</p>
+    </div>
+  </div>
+
+  <!-- Competitive Personality Comparison -->
+  <div class="vp rv">
+    <div class="vt" style="background:rgba(118,60,187,.04);border-right:1.5px solid rgba(118,60,187,.1);">
+      <span class="tag tg-purple">Competitive Personality</span>
+      <h3 class="disp" style="color:var(--purple);">Capri Sun</h3>
+      <p class="body" style="font-style:italic;color:#666;">Simplicity and convenience.</p>
+      <p class="body">Capri Sun communicates ease, portability, cleaner ingredients, lunchbox convenience, and parent comfort. The emotional territory overlaps heavily with Kool-Aid both brands target family households, children, everyday use, affordability, and fun. That overlap is precisely what creates the cannibalization problem Kool-Aid faces today.</p>
+    </div>
+    <div class="vt">
+      <span class="tag tg-purple">Competitive Personality</span>
+      <h3 class="disp" style="color:var(--purple);">Gatorade</h3>
+      <p class="body" style="font-style:italic;color:#666;">Performance and functionality.</p>
+      <p class="body">Gatorade's personality centers around athletic identity, hydration, energy, performance culture, and functionality. Athletes, sports partnerships, and active lifestyle imagery reinforce this consistently across media and packaging placing it in an entirely separate emotional territory from Kool-Aid.</p>
+    </div>
+  </div>
+
+  <!-- What remains ownable Participation -->
+  <div class="ib bg-purple rv">
+    <div class="ib-deco" style="width:500px;height:500px;bottom:-180px;left:-160px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">What Remains Ownable</span>
+      <p class="ib-stmt"><span class="acc-yellow">PARTICIPATION</span> IS THE EMOTIONAL TERRITORY THAT REMAINS MOST DISTINCTIVE FOR KOOL-AID.</p>
+      <p class="ib-body">Kool-Aid historically asked consumers to interact with the product itself pouring, mixing, customizing, sharing. Different families created different versions, making the experience feel personal rather than standardized. That emotional territory aligns naturally with modern participatory culture where younger audiences increasingly value customization, interaction, collaboration, and self-expression. The future opportunity lies in translating those emotional qualities into more modern forms of participation while preserving the playful personality that made the brand memorable.</p>
+    </div>
+  </div>
+
+</div><!-- /s-pe -->
+
+
+
+<!-- BIG CHANGE placeholder becomes Part 5 personality section -->
+
+
+
+
+<!-- BIG CHANGE -->
+<div id="s-ch">
+
+  <!-- Full-height section banner -->
+  <section class="sec-ban bg-red">
+    <div class="sd" style="width:600px;height:600px;background:rgba(255,255,255,.04);top:-260px;right:-200px;"></div>
+    <div class="sd" style="width:220px;height:220px;background:rgba(255,212,0,.1);bottom:-80px;left:6%;"></div>
+    <div class="sec-ban-in">
+      <span class="sec-num" style="color:rgba(255,255,255,.4);">Part 06</span>
+      <h2 class="sec-ttl" style="color:#fff;">Big<br>Change.</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.7);">The big idea, non-traditional extensions, and digital strategy.</p>
+    </div>
+  </section>
+
+  <!-- Big Idea sub-banner -->
+  <section class="sub-ban bg-red">
+    <div class="sd" style="width:300px;height:300px;background:rgba(255,255,255,.05);top:-100px;right:-80px;"></div>
+    <div class="sub-ban-in">
+      <span class="sec-num" style="color:rgba(255,255,255,.4);">Part 06 Big Change</span>
+      <h2 class="sub-ttl" style="color:#fff;">The Big Idea.</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.7);margin-top:1.2rem;">Kool-Aid, Your Way. A modern twist on shared everyday fun.</p>
+    </div>
+  </section>
+
+  <!-- vp.auto: image left + tag/headline/p1 right -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://drive.google.com/thumbnail?id=1yXfrEsWneFJ7CPom18Iay-l2V33wTQBZ&sz=w1600" alt="Kool-Aid mockup 3 flavors"/>
+      <span class="vi-tag">Kool-Aid, Your Way</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">The Big Idea</span>
+      <h3 class="disp">Kool-Aid, Your Way</h3>
+      <p class="body">Kool-Aid has never been strongest as a product people simply consume. It has always been strongest as something people participate in. Unlike most beverages that are opened and immediately drank, Kool-Aid has historically required interaction poured, mixed, customized, and shared. Different households make it differently. That flexibility and ritual are part of what made the brand emotionally memorable across generations.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">The modern beverage category has changed significantly. Parents today are far more ingredient-conscious than previous generations. Artificial dyes, excessive sugar, and "fake juice" perceptions have become major barriers to consideration, especially within products targeted toward children.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">Brands like Capri Sun have modernized their image around simplicity, convenience, and parent comfort while still occupying the same family-oriented emotional territory Kool-Aid once dominated. This creates the central tension surrounding the brand today.</p>
+    </div>
+  </div>
+
+
+  <!-- Primary + Secondary Target -->
+  <div class="vp rv">
+    <div class="vt" style="background:rgba(213,46,50,.04);border-right:1.5px solid rgba(213,46,50,.1);">
+      <span class="tag tg-red">Primary Target</span>
+      <h3 class="disp">Gen Alpha, ages 8 to 13.</h3>
+      <p class="body">Gen Alpha ages 8 to 13 in family households who seek playful moments of refreshment, creativity, and shared fun within their everyday routines.</p>
+      <p class="body">These consumers already recognize Kool-Aid, view the brand positively, and associate it with color, fun, participation, and creativity. Research responses showed that children still recognize the Kool-Aid Man immediately and continue perceiving the brand as playful and socially engaging rather than outdated. The campaign therefore does not abandon this audience. Instead, it modernizes the way Kool-Aid interacts with them through participation, customization, and interactive experiences that fit naturally within current digital culture.</p>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Secondary Target</span>
+      <h3 class="disp">Millennial parents, ages 28 to 44.</h3>
+      <p class="body">Millennial parents ages 28 to 44 who grew up with Kool-Aid and still maintain emotional familiarity with the brand, but want more parent-conscious options for their households.</p>
+      <p class="body">These consumers already have strong emotional recognition and nostalgia associated with Kool-Aid, but many expressed concerns surrounding sugar, artificial dyes, and ingredient perception. The campaign directly addresses those concerns through ingredient modernization and visible product changes while preserving the affordability, familiarity, and emotional connection that originally made Kool-Aid part of their household routines.</p>
+    </div>
+  </div>
+
+  <!-- Insight break: Permission -->
+  <div class="ib bg-red rv">
+    <div class="ib-deco" style="width:600px;height:600px;top:-220px;right:-200px;"></div>
+    <div class="ib-deco" style="width:300px;height:300px;bottom:-120px;left:-80px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Key Insight</span>
+      <p class="ib-stmt">CHILDREN STILL SEE KOOL-AID AS <span class="acc-yellow">FUN.</span> PARENTS ARE THE ONES WHO DECIDE IF THAT FUN IS <span class="acc-yellow">ALLOWED.</span></p>
+      <p class="ib-body">The research consistently revealed that Kool-Aid's emotional recognition remains strong. Children still recognized the Kool-Aid Man immediately and associated the brand with fun, color, and playfulness. Parents expressed strong nostalgia and connected Kool-Aid to memories of childhood and family routines. Yet those same parents repeatedly expressed hesitation surrounding ingredients, sugar, and artificiality. The issue is not emotional awareness. The issue is permission.</p>
+    </div>
+  </div>
+
+  <!-- vp: two text columns Key Challenge + Campaign Direction -->
+  <div class="vp rv">
+    <div class="vt" style="background:rgba(213,46,50,.04);border-right:1.5px solid rgba(213,46,50,.1);">
+      <span class="tag tg-red">Key Challenge</span>
+      <h3 class="disp">Modernize Trust.<br>Preserve Participation.</h3>
+      <p class="body">How does Kool-Aid make parents feel better about saying yes without losing the color, humor, ritual, and shared everyday fun that make the brand recognizable?</p>
+      <p class="body">Kool-Aid cannot solve this by abandoning its identity to become a minimalist wellness brand. The bright colors, exaggerated flavor names, chaotic commercials, and playful personality are part of what made Kool-Aid culturally memorable. Removing those elements would weaken emotional recognition rather than strengthen it.</p>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Campaign Direction</span>
+      <h3 class="disp">Made Together.</h3>
+      <p class="body">The campaign reframes Kool-Aid around the idea of participation. Instead of positioning Kool-Aid as a finished product, the campaign positions it as something families help create together through flavor customization, interactive packaging, consumer voting, collaborative flavor naming, and digital participation.</p>
+      <p class="iq">"Kool-Aid is not simply consumed. It is made, customized, and shaped by the people using it."</p>
+    </div>
+  </div>
+
+  <!-- stmt-card: Capri Sun is opened. Kool-Aid is made. -->
+  <div class="stmt-card bg-red rv">
+    <div class="ib-deco" style="width:500px;height:500px;top:-180px;right:-160px;"></div>
+    <div class="stmt-card-in">
+      <span class="stmt-super" style="color:rgba(255,255,255,.4);">Key Problem</span>
+      <p class="stmt-big" style="color:#fff;">
+        Capri Sun is <span class="acc-yellow">opened.</span><br>Kool-Aid is <span class="acc-yellow">made.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- vp.fl.auto: image right + tag/headline/p1 left Twist Shake Activate -->
+  <div class="vp fl auto rv">
+    <div class="vi" style="background:#0a0008;">
+      <img src="https://drive.google.com/thumbnail?id=1LAdHa8IVlA6sMFV6RRAltBHyIvn1cNSL&sz=w1600" alt="Twist shake activate"/>
+      <span class="vi-tag">Twist. Shake. Activate.</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Activation Packaging</span>
+      <h3 class="disp">Twist. Shake. Activate.</h3>
+      <p class="body">The new Kool-Aid Jammers line keeps flavor concentrate separated until the consumer activates the drink themselves. Users twist the top, release the concentrate, shake the bottle, and watch the liquid transform through color and movement.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">This interaction preserves one of Kool-Aid's strongest emotional qualities the feeling of making the drink yourself while transforming convenience into participation rather than replacing participation entirely. The drink itself becomes interactive content.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">Visually, the activation system creates a stronger identity for the brand. Instead of relying only on static packaging, the campaign centers around movement, transformation, swirling colors, and activation. This direction naturally aligns with the highly participatory digital culture surrounding Gen Alpha and younger audiences.</p>
+    </div>
+  </div>
+
+  <!-- Kid using new pouch + front/back pouch explanation -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://drive.google.com/thumbnail?id=1Tz1mwhB-8a1H7F9IHv29lUffAD6IqdO6&sz=w1600" alt="Kid using new Kool-Aid pouch"/>
+      <span class="vi-tag">Made Together</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">The New Pouch</span>
+      <h3 class="disp">Built for participation.</h3>
+      <p class="body">The redesigned Kool-Aid Jammers pouch puts activation back in the hands of the consumer. The new format is engineered for interaction making the preparation ritual visible, tactile, and shareable.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card" style="padding:0;overflow:hidden;border-radius:20px;border:1.5px solid rgba(213,46,50,.1);">
+      <img src="https://drive.google.com/thumbnail?id=10LDUXyzWMjU8z6ASKz5DU83b4hNnSM8b&sz=w1600" alt="Front and back pouch explaining twist cap activation" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+    </div>
+    <div class="split-card">
+      <span class="tag tg-red" style="margin-bottom:.8rem;">Twist Cap Activation</span>
+      <p class="body">The front and back of the pouch explain the full activation sequence twist the cap, release the concentrate, shake to mix. Every surface of the packaging reinforces the participatory ritual at the core of the campaign.</p>
+    </div>
+  </div>
+
+  <!-- Insight break: Better Ingredients -->
+  <div class="ib bg-red rv">
+    <div class="ib-deco" style="width:500px;height:500px;bottom:-180px;left:-160px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Better Ingredients</span>
+      <p class="ib-stmt sm">SAME <span class="acc-yellow">KOOL-AID ENERGY.</span> MODERNIZED TRUST.</p>
+      <p class="ib-body">The campaign introduces no artificial dyes, reduced sugar, clearer Zero Sugar packaging visibility, and stronger ingredient transparency framed as improvements rather than complete reinventions. Kool-Aid is not attempting to become an organic wellness product. The goal is to reduce hesitation while preserving the emotional identity consumers already recognize. Parents gain more transparency and control. Children keep the bright colors, playful personality, interactivity, excitement, and ritual.</p>
+    </div>
+  </div>
+
+  <!-- vp: Parents gain / Children keep -->
+  <div class="vp rv">
+    <div class="vt" style="background:rgba(213,46,50,.04);border-right:1.5px solid rgba(213,46,50,.1);">
+      <span class="tag tg-red">Parents Gain</span>
+      <h3 class="disp">More control.<br>Fewer concerns.</h3>
+      <p class="body">More transparency, fewer ingredient concerns, more control, and more customization. Parents who previously chose Capri Sun out of ingredient comfort can now feel better about choosing Kool-Aid without sacrificing the emotional familiarity the brand already provides.</p>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Children Keep</span>
+      <h3 class="disp">All the fun.<br>All the ritual.</h3>
+      <p class="body">The bright colors, playful personality, interactivity, excitement, and ritual remain fully intact. The campaign preserves the emotional core of the brand shared everyday fun rather than abandoning Kool-Aid's personality in pursuit of a cleaner image.</p>
+    </div>
+  </div>
+
+  <!-- Closing card -->
+  <div class="closing rv">
+    <div class="closing-in">
+      <p class="closing-q">The future of Kool-Aid is not built around becoming quieter, cleaner, or more corporate. It is built around becoming more <em style="color:var(--red);font-style:normal;font-weight:800;">collaborative.</em> Consumers no longer simply buy Kool-Aid. They help <em style="color:var(--red);font-style:normal;font-weight:800;">shape</em> it.</p>
+    </div>
+  </div>
+
+
+  <!-- Non-Traditional sub-banner -->
+  <section class="sub-ban bg-red">
+    <div class="sd" style="width:300px;height:300px;background:rgba(255,255,255,.05);top:-100px;right:-80px;"></div>
+    <div class="sub-ban-in">
+      <span class="sec-num" style="color:rgba(255,255,255,.4);">Part 07 Big Change</span>
+      <h2 class="sub-ttl" style="color:#fff;">Non-Traditional<br>Extensions.</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.7);margin-top:1.2rem;">Bringing "Kool-Aid, Your Way" into the real world.</p>
+    </div>
+  </section>
+
+  <!-- Intro full-width -->
+  <div class="rv" style="padding:clamp(3rem,6vw,6rem) var(--pi);background:var(--white);">
+    <div style="max-width:var(--mw);margin:0 auto;">
+      <p class="body" style="max-width:100%;font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.75;">The campaign cannot only live on packaging or commercials. If Kool-Aid is positioning itself around participation, then people need to physically experience that participation. The non-traditional extensions should make the campaign feel real, visible, and community-centered. They should show that Kool-Aid is listening to families, creating spaces for children, and turning shared everyday fun into something people can actually touch.</p>
+    </div>
+  </div>
+
+  <!-- IDEA 1: Playgrounds image + full copy -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://minutemedia-ressh.cloudinary.com/image/upload/v1645380600/shape/cover/sport/64488-gettyimages-155376463-8998e5b17fa838e284c7f292f76b3fa4.jpg" alt="Colorful playground"/>
+      <span class="vi-tag">Idea 01</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Non-Traditional Extension</span>
+      <h3 class="disp">Kool-Aid Your Way Playgrounds</h3>
+      <p class="body">Building places where shared everyday fun can happen.</p>
+      <p class="body">Kool-Aid is strongest when it is tied to children, family routines, and shared moments of play. Parents need to see Kool-Aid as a brand that contributes to family life, not just a brand asking families to buy another drink.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">Kool-Aid will sponsor and redesign community playgrounds in key family-centered markets. Instead of investing in school sports or performance-based spaces, Kool-Aid invests in play. This fits the brand because Kool-Aid is not about competition or athletic achievement. Its emotional space is fun, imagination, color, and togetherness.</p>
+      <p class="body">The playgrounds would be bright, colorful, and visually connected to the campaign. Each playground could include interactive areas inspired by the activation system, such as twist wheels, shake bridges, color tunnels, splash-shaped climbing structures, and a central "Kool-Aid Your Way" mural where children can vote on future flavors or submit flavor names.</p>
+      <p class="body">This makes the brand feel active in everyday family communities while still staying connected to its core essence: shared everyday fun.</p>
+    </div>
+    <div class="split-card">
+      <span class="tag tg-red" style="margin-bottom:1rem;">Visual Direction</span>
+      <p class="body">A colorful neighborhood playground with red, blue, and purple splash-shaped structures. A large Kool-Aid Man mural sits on one wall with the words:</p>
+      <p class="body" style="font-family:var(--font-display);font-size:clamp(1.6rem,2.5vw,2.5rem);color:var(--red);line-height:1;margin-block:.8rem;">Kool-Aid Your Way<br>Made Together</p>
+      <p class="body">Near the entrance, a sign reads:</p>
+      <p class="iq">"This playground was made with families, for families."</p>
+    </div>
+  </div>
+
+  <!-- Billboard + playground photos -->
+  <div class="vp fl auto rv">
+    <div class="vi">
+      <img src="https://drive.google.com/thumbnail?id=1hXHqG0Xtq23AGZz2e5Xgn9JEB-1I6hB0&sz=w1600" alt="Kool-Aid playground ad billboard"/>
+      <span class="vi-tag">Visual Direction</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Playground Billboard</span>
+      <h3 class="disp">In the community. On the wall.</h3>
+      <p class="body">Out-of-home advertising placed near participating playgrounds reinforces the campaign message in the exact physical spaces where families already spend time together. The visual language ties directly back to the packaging activation system and the "Made Together" campaign identity.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card" style="padding:0;overflow:hidden;border-radius:20px;">
+      <img src="https://minutemedia-ressh.cloudinary.com/image/upload/v1645380600/shape/cover/sport/64488-gettyimages-155376463-8998e5b17fa838e284c7f292f76b3fa4.jpg" alt="Playground" style="width:100%;height:320px;object-fit:cover;display:block;"/>
+    </div>
+    <div class="split-card" style="padding:0;overflow:hidden;border-radius:20px;">
+      <img src="https://uploads.prod01.oregon.platform-os.com/instances/287/assets/images/Playground_Boy_Brown_Laugh_Smile.jpeg?updated=1776881324" alt="Child laughing on playground" style="width:100%;height:320px;object-fit:cover;display:block;"/>
+    </div>
+  </div>
+
+  <!-- STMT: Idea 2 bridge -->
+  <div class="stmt-card bg-red rv">
+    <div class="ib-deco" style="width:500px;height:500px;top:-180px;right:-160px;"></div>
+    <div class="stmt-card-in">
+      <span class="stmt-super" style="color:rgba(255,255,255,.4);">Idea 02</span>
+      <p class="stmt-big" style="color:#fff;">
+        Capri Sun owns <span class="acc-yellow">convenience.</span><br>Kool-Aid owns <span class="acc-yellow">creation.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- IDEA 2: Mix Lab -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://drive.google.com/thumbnail?id=1AzK7kvv-gRqT_G6ZyVHNxJs6-369IH5B&sz=w1600" alt="Kool-Aid Mix Lab pop-up"/>
+      <span class="vi-tag">Mix Lab Pop-Up</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Non-Traditional Extension</span>
+      <h3 class="disp">Kool-Aid Mix Lab Pop-Up</h3>
+      <p class="body">A traveling flavor experience where families create their own Kool-Aid.</p>
+      <p class="body">Kool-Aid's most ownable advantage is participation. People remember the brand because they helped make it. Capri Sun owns convenience, but Kool-Aid can own creation, customization, and interaction.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">The Kool-Aid Mix Lab is a traveling pop-up experience that allows children and parents to create their own Kool-Aid flavor combinations. Families can choose a base flavor, adjust sweetness level, pick a color effect, and name their mix. Some names could be submitted into a national vote, connecting the physical activation to the digital campaign.</p>
+      <p class="body">This supports the new product direction because it makes customization feel like part of the brand's future. It also gives parents a reason to engage with Kool-Aid beyond nostalgia. They are not just watching their child consume the brand. They are participating in the experience with them.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">The Mix Lab also helps introduce the new product changes in a more exciting way. Reduced sugar and no artificial dyes are presented through interaction instead of feeling like a boring nutrition announcement.</p>
+      <p class="body">A bright pop-up booth shaped like a giant Kool-Aid packet or pitcher. Inside, families move through three stations: Pick Your Flavor, Name Your Mix, Activate the Fun. At the end, they receive a custom sample cup or digital label with their flavor name on it.</p>
+    </div>
+  </div>
+
+
+  <!-- Mix Lab Rollout Timeline -->
+  <div class="vp auto rv">
+    <div class="vi" style="background:var(--red);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;padding:4rem;">
+      <span style="font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);">Campaign Window</span>
+      <span style="font-family:var(--font-display);font-size:clamp(3rem,6vw,6rem);color:#fff;line-height:.9;letter-spacing:-.02em;text-align:center;">May<br><span style="color:var(--yellow);">2027</span><br>August</span>
+      <div style="display:flex;flex-direction:column;gap:.6rem;width:100%;margin-top:1rem;">
+        <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:.8rem 1.2rem;font-family:var(--font-body);font-size:.85rem;color:#fff;font-weight:700;">New York City</div>
+        <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:.8rem 1.2rem;font-family:var(--font-body);font-size:.85rem;color:#fff;font-weight:700;">Atlanta</div>
+        <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:.8rem 1.2rem;font-family:var(--font-body);font-size:.85rem;color:#fff;font-weight:700;">Chicago</div>
+        <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:.8rem 1.2rem;font-family:var(--font-body);font-size:.85rem;color:#fff;font-weight:700;">Los Angeles</div>
+        <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:.8rem 1.2rem;font-family:var(--font-body);font-size:.85rem;color:var(--yellow);font-weight:700;">Houston</div>
+      </div>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Pop-Up Rollout Timeline</span>
+      <h3 class="disp">Kool-Aid Mix Lab Tour Summer 2027</h3>
+      <p class="body">The Mix Lab launches at the start of summer vacation to align with peak family activity, higher child engagement, outdoor event season, increased beverage consumption, and nostalgia-driven summer associations already tied to Kool-Aid.</p>
+      <p class="body">The activation focuses on high foot-traffic urban markets with strong family density, cultural visibility, and digital amplification potential. These locations were selected because they contain large family populations, have strong multicultural consumer bases, align with Kool-Aid's strongest demographic overindexes, maximize organic social media visibility, and support large-scale experiential marketing.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <span class="tag tg-red" style="margin-bottom:1rem;">Pop-Up Format</span>
+      <h4 class="subh" style="color:var(--red);">2 to 3 Day Weekend Activations</h4>
+      <p class="body">Each city hosts one large flagship activation running Friday through Sunday at an outdoor public location with a highly visual installation and free entry.</p>
+      <p class="body">Suggested locations include public plazas, outdoor malls, park spaces, summer festivals, and community recreation areas. The goal is visibility and participation rather than exclusivity.</p>
+    </div>
+    <div class="split-card">
+      <span class="tag tg-red" style="margin-bottom:1rem;">Why This Works</span>
+      <p class="body">Kool-Aid becomes strongest when consumers physically participate in the experience. The Mix Lab transforms the product into an activity, a social moment, a customizable experience, and shareable content.</p>
+      <p class="iq">"This directly supports the campaign idea: Kool-Aid Your Way. Made Together."</p>
+    </div>
+  </div>
+
+  <!-- Why These Work -->
+  <div class="ib bg-red rv">
+    <div class="ib-deco" style="width:600px;height:600px;top:-220px;right:-200px;"></div>
+    <div class="ib-deco" style="width:300px;height:300px;bottom:-120px;left:-80px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Why These Extensions Work</span>
+      <p class="ib-stmt sm"><span class="acc-yellow">KOOL-AID YOUR WAY</span> GIVES FAMILIES CONTROL. <span class="acc-yellow">MADE TOGETHER</span> MAKES THE BRAND FEEL COLLABORATIVE.</p>
+      <p class="ib-body">Both ideas bring the campaign into physical spaces where families already spend time. The playground program builds community trust. The Mix Lab builds participation and product excitement. Together, they show that Kool-Aid is modernizing through action, not just through new packaging. These extensions also reinforce the full campaign idea: Kool-Aid Your Way gives families control. Made Together makes the brand feel collaborative. Twist. Shake. Activate. turns the product into an experience.</p>
+    </div>
+  </div>
+
+  <!-- Digital sub-banner -->
+  <section class="sub-ban bg-red">
+    <div class="sd" style="width:300px;height:300px;background:rgba(255,255,255,.05);top:-100px;right:-80px;"></div>
+    <div class="sub-ban-in">
+      <span class="sec-num" style="color:rgba(255,255,255,.4);">Part 08 Big Change</span>
+      <h2 class="sub-ttl" style="color:#fff;">Kool-Aid Goes<br>Digital.</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.7);margin-top:1.2rem;">Bringing "Kool-Aid Your Way" into everyday digital culture.</p>
+    </div>
+  </section>
+
+  <!-- Intro full-width -->
+  <div class="rv" style="padding:clamp(3rem,6vw,6rem) var(--pi);background:var(--white);">
+    <div style="max-width:var(--mw);margin:0 auto;">
+      <p class="body" style="max-width:100%;font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.75;">The digital strategy focuses on rebuilding consideration among parents while making Kool-Aid feel socially relevant to a newer generation. Throughout the research, one pattern appeared repeatedly: parents still recognize Kool-Aid, still associate it with childhood memories, and still feel emotionally connected to the brand. The issue is not awareness. The issue is permission. Many parents stated they would be willing to try Kool-Aid again if the brand showed meaningful change surrounding sugar, artificial dyes, and ingredients. Because parents are the ones making purchasing decisions inside the household, the campaign cannot only speak to children. It must also make parents feel comfortable saying yes again.</p>
+    </div>
+  </div>
+
+  <!-- Key Challenge + Platform Strategy -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://t3.ftcdn.net/jpg/04/25/35/64/360_F_425356444_kvYrIqQfDqyweUxfprVOZkgzTsRfCJKn.jpg" alt="Family watching on phone"/>
+      <span class="vi-tag">Digital Strategy</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Key Challenge</span>
+      <h3 class="disp">Rebuild trust. Preserve fun.</h3>
+      <p class="body">How does Kool-Aid rebuild parent consideration without losing the shared everyday fun that makes the brand recognizable? The answer is participation. Instead of positioning Kool-Aid as a better-for-you performance beverage, the campaign reframes the brand around collaboration, customization, and family interaction. The digital strategy allows consumers to feel involved in the evolution of the brand rather than simply advertised to. This directly connects back to the campaign idea: Kool-Aid Your Way.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <span class="tag tg-red" style="margin-bottom:1rem;">Platform Data</span>
+      <h4 class="subh" style="color:var(--red);margin-bottom:1.2rem;">Where Kool-Aid consumers are online</h4>
+      <div style="display:flex;flex-direction:column;gap:.6rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:rgba(213,46,50,.05);border-radius:10px;"><span class="body" style="margin:0;font-weight:700;">Facebook</span><span style="font-family:var(--font-display);font-size:1.4rem;color:var(--red);">66%</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:rgba(213,46,50,.05);border-radius:10px;"><span class="body" style="margin:0;font-weight:700;">YouTube</span><span style="font-family:var(--font-display);font-size:1.4rem;color:var(--red);">55%</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:rgba(213,46,50,.05);border-radius:10px;"><span class="body" style="margin:0;font-weight:700;">Instagram</span><span style="font-family:var(--font-display);font-size:1.4rem;color:var(--red);">43%</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:rgba(213,46,50,.08);border-radius:10px;border:1.5px solid rgba(213,46,50,.2);"><span class="body" style="margin:0;font-weight:800;">TikTok (strongest overindex)</span><span style="font-family:var(--font-display);font-size:1.4rem;color:var(--red);">37%</span></div>
+      </div>
+    </div>
+    <div class="split-card">
+      <p class="body">Simmons data showed clear differences in how Kool-Aid consumers behave online. TikTok showed the strongest overindex among Kool-Aid users, meaning the users who are on TikTok are significantly more likely than average consumers to actively engage there.</p>
+      <p class="body">This reveals two separate audiences: parents remain heavily concentrated on Facebook and Instagram, while younger socially participatory users overindex more strongly on TikTok. Because of this, the digital strategy separates into two goals: rebuilding trust and consideration among parents, and creating participatory social engagement that makes Kool-Aid feel current again.</p>
+    </div>
+  </div>
+
+  <!-- Insight: Parents need responsible, not premium -->
+  <div class="ib bg-red rv">
+    <div class="ib-deco" style="width:600px;height:600px;top:-220px;right:-200px;"></div>
+    <div class="ib-deco" style="width:300px;height:300px;bottom:-120px;left:-80px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">Facebook and Instagram</span>
+      <p class="ib-stmt">PARENTS DO NOT NEED KOOL-AID TO BECOME <span class="acc-yellow">PREMIUM.</span> THEY NEED IT TO FEEL MORE <span class="acc-yellow">RESPONSIBLE.</span></p>
+      <p class="ib-body">Facebook and Instagram become the primary parent-facing platforms because they allow Kool-Aid to visually communicate ingredient improvements, family participation, emotional familiarity, shared moments, and community involvement. The tone remains colorful and playful, but more emotionally grounded than the TikTok strategy. Rather than aggressively pushing product, the campaign focuses on showing families interacting with Kool-Aid together. Parents see the updated packaging, Zero Sugar visibility, the removal of artificial dyes, flavor customization, and collaborative participation. This directly supports the campaign goal of rebuilding parent consideration.</p>
+    </div>
+  </div>
+
+  <!-- Facebook + Instagram -->
+  <div class="vp fl auto rv">
+    <div class="vi" style="display:grid;grid-template-rows:1fr 1fr;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Logo_de_Facebook.png" alt="Facebook" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      <img src="https://images.macrumors.com/t/jkfoi-AlDh8DC2jET480Y5aS0ow=/1600x0/article-new/2021/03/Instagram-Feature-2.jpg" alt="Instagram" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Instagram Campaign</span>
+      <h3 class="disp">"What's Your Kool Combo?"</h3>
+      <p class="body">Kool-Aid already lives through customization. The campaign simply makes that behavior visible. Families already prepare Kool-Aid differently depending on the household. Some mix flavors together, some change sweetness levels, and others create their own traditions around preparing it. The campaign transforms that behavior into a social experience.</p>
+      <p class="body">Users can combine flavors, create custom names, vote on future combinations, share family recipes, and participate in flavor challenges. Examples include Cherry and Blue Raspberry, Tropical Punch and Lemonade, Watermelon Freeze and Grape. Each combination becomes personal, expressive, and participatory rather than passive consumption.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <span class="tag tg-red" style="margin-bottom:1rem;">Posting Strategy</span>
+      <h4 class="subh" style="color:var(--red);margin-bottom:1rem;">Facebook Schedule</h4>
+      <p class="body">1 to 2 posts daily. Primary time windows: <strong>7 AM to 9 AM</strong> and <strong>6 PM to 9 PM</strong>. These times align with school preparation routines, work breaks, and evening family downtime.</p>
+      <h4 class="subh" style="color:var(--red);margin:.8rem 0;">Instagram Schedule</h4>
+      <p class="body">1 feed post daily, 2 to 4 stories daily, Reels 3 to 4 times weekly. Primary time windows: <strong>3 PM to 6 PM</strong> and <strong>7 PM to 10 PM</strong>. These windows align with after-school scrolling, evening entertainment behavior, and millennial parent engagement.</p>
+    </div>
+    <div class="split-card">
+      <span class="tag tg-red" style="margin-bottom:1rem;">Campaign Window</span>
+      <h4 class="subh" style="color:var(--red);margin-bottom:1rem;">May 2027 to August 2027</h4>
+      <p class="body">The campaign launches at the start of summer when family activity increases, children are out of school, beverage consumption rises, and nostalgia around summer drinks becomes strongest.</p>
+      <p class="body">This creates differentiation against Capri Sun, which focuses more heavily on convenience and ready-made simplicity. Kool-Aid owns customization, participation, and shared creation as its digital identity.</p>
+    </div>
+  </div>
+
+  <!-- TikTok -->
+  <div class="stmt-card bg-red rv">
+    <div class="ib-deco" style="width:500px;height:500px;top:-180px;right:-160px;"></div>
+    <div class="stmt-card-in">
+      <span class="stmt-super" style="color:rgba(255,255,255,.4);">TikTok</span>
+      <p class="stmt-big" style="color:#fff;">
+        The packaging itself becomes <span class="acc-yellow">content.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://cdn.sanity.io/images/wyw2eyk0/production/1701e8d781f34b910c3c90c54a3a8a996a27c7d9-1000x667.jpg?w=1000&h=667&q=100&fit=max&auto=format" alt="Kid playing digitally"/>
+      <span class="vi-tag">TikTok Strategy</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">TikTok</span>
+      <h3 class="disp">Turning Kool-Aid into participatory content.</h3>
+      <p class="body">TikTok serves a different purpose from Facebook and Instagram. Here, the goal is visibility, interaction, and participation rather than detailed explanation. The strongest opportunity comes directly from the activation packaging itself: Twist. Shake. Activate. The packaging transformation is visual, interactive, colorful, repeatable, and easy to record. Users twist the mechanism, shake the package, and watch the drink activate in real time. This gives Kool-Aid something digitally ownable.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <span class="tag tg-red" style="margin-bottom:1rem;">Content Direction</span>
+      <p class="body">The strongest-performing content would likely feel homemade, funny, colorful, slightly chaotic, and socially participatory rather than highly polished advertisements. Content includes activation reveals, color transformations, creator reactions, flavor combinations, and "What's Your Kool Combo?" videos.</p>
+      <p class="body">The campaign intentionally avoids polished influencer aesthetics because that does not align with Kool-Aid's personality. Kool-Aid works best when it feels expressive, approachable, and playful.</p>
+    </div>
+    <div class="split-card">
+      <span class="tag tg-red" style="margin-bottom:1rem;">Light-Touch Child Engagement</span>
+      <p class="body">Research responses showed many adults felt uncomfortable with heavily child-targeted advertising. Because of this, the campaign avoids aggressive direct-selling strategies toward children. Instead, Kool-Aid appears within spaces children already interact with naturally.</p>
+    </div>
+  </div>
+
+  <!-- Roblox -->
+  <div class="vp fl auto rv">
+    <div class="vi" style="background:#fff;">
+      <img src="https://cms-media.roblox.com/ORMyMISWTDas1y0KNm0j" alt="Roblox" style="object-fit:contain;padding:2rem;"/>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">Roblox Integration</span>
+      <h3 class="disp">Kool-Aid Color Lab</h3>
+      <p class="body">Children should interact with Kool-Aid through creativity and participation, not aggressive advertising. Kool-Aid appears within Roblox, a space children already interact with naturally. Inside the Kool-Aid Color Lab experience, users can mix digital flavors, unlock colors, customize spaces, complete collaborative mini-games, and create their own Kool-Aid combinations. The experience focuses on creativity, interaction, and customization rather than direct product selling. This keeps the experience aligned with the campaign's larger emotional direction while avoiding overly commercial child-focused messaging.</p>
+    </div>
+  </div>
+
+  <!-- YouTube + Closing insight -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://m.media-amazon.com/images/I/4195dyf+rFL.png" alt="YouTube" style="object-fit:contain;background:#fff;padding:2rem;"/>
+    </div>
+    <div class="vt">
+      <span class="tag tg-red">YouTube Strategy</span>
+      <h3 class="disp" style="color:var(--red);">Long-form storytelling.</h3>
+      <p class="body">YouTube becomes the platform where the campaign explains itself more emotionally. The content here focuses less on trends and more on storytelling: parent-child moments, playground builds, behind-the-scenes content, "Made Together" short films, and family-centered campaign spots.</p>
+      <p class="body">This becomes important because the campaign is not simply introducing new packaging. It is introducing a new relationship between Kool-Aid and modern households.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">Capri Sun currently feels safer and more modern to many parents. The digital strategy directly addresses that perception by making ingredient improvements visible, emphasizing participation over perfection, modernizing the brand visually, and preserving the emotional familiarity consumers already associate with Kool-Aid.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">The goal is not to transform Kool-Aid into a wellness brand. The goal is to make parents feel comfortable choosing Kool-Aid again while keeping the brand emotionally recognizable to the families who already know it.</p>
+      <p class="iq">"Consumers no longer simply buy Kool-Aid. They help shape it."</p>
+    </div>
+  </div>
+
+</div><!-- /s-ch -->
+
+
+<!-- NOW WHAT -->
+<div id="s-now">
+  <section class="sec-ban bg-orange">
+    <div class="sd" style="width:400px;height:400px;background:rgba(255,255,255,.06);bottom:-160px;right:-120px;"></div>
+    <div class="sec-ban-in">
+      <span class="sec-num" style="color:rgba(255,255,255,.4);">Conclusion</span>
+      <h2 class="sec-ttl" style="color:#fff;">Now What.</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,.7);">Rebuilding consideration. Preserving the fun.</p>
+    </div>
+  </section>
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:100svh;overflow:hidden;">
+    <div style="overflow:hidden;background:var(--white);display:flex;align-items:center;justify-content:center;">
+      <img src="https://gifdb.com/images/high/kool-aid-man-dancing-swirling-around-party-lz934hx2zeuzshqa.gif" alt="Kool-Aid Man dancing" style="width:100%;height:100%;object-fit:contain;display:block;"/>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;padding:clamp(3rem,6vw,6rem) clamp(2rem,4.5vw,5rem);gap:1.5rem;background:var(--white);">
+      <h2 style="font-family:var(--font-display);font-size:clamp(3rem,6vw,6.5rem);line-height:.9;letter-spacing:-.02em;color:var(--red);">Moving into a more fun and customizable future.</h2>
+      <p class="body" style="font-size:clamp(1rem,1.3vw,1.2rem);">Where we continue to share everyday fun.</p>
+    </div>
+  </div>
+
+  <!-- Conclusion sub-banner style intro already handled by sec-ban above -->
+
+  <!-- STMT: Familiarity is the strength -->
+  <div class="stmt-card bg-orange rv">
+    <div class="ib-deco" style="width:500px;height:500px;top:-180px;right:-160px;"></div>
+    <div class="stmt-card-in">
+      <span class="stmt-super" style="color:rgba(255,255,255,.4);">Conclusion</span>
+      <p class="stmt-big" style="color:#fff;">Familiarity remains one of Kool-Aid's <span style="color:var(--yellow);">greatest strengths.</span></p>
+    </div>
+  </div>
+
+  <!-- vp.auto: Megan image + opening paragraphs -->
+  <div class="vp auto rv">
+    <div class="vi">
+      <img src="https://drive.google.com/thumbnail?id=11bc2nK6VEu4s7nlq0Fj9oYZeNj03t6Xy&sz=w1600" alt="Megan Thee Stallion"/>
+      <span class="vi-tag">Cultural Visibility</span>
+    </div>
+    <div class="vt">
+      <span class="tag tg-orange">Part 09 Conclusion</span>
+      <h3 class="disp" style="color:var(--orange);">Still moving through culture.</h3>
+      <p class="body">Kool-Aid has remained culturally recognizable for generations because it represents something simple, emotional, and highly participatory. It is not just a beverage people consume. It is a product people actively make, customize, share, and remember. That distinction is what allowed Kool-Aid to remain embedded within American culture through family rituals, memes, songs, social media references, nostalgic conversations, and decades of recognizable branding.</p>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">From the Kool-Aid Man breaking through walls to viral conversations about how much sugar goes into Kool-Aid, the brand has maintained a level of cultural visibility that many legacy beverage brands have lost. Even consumers who no longer regularly drink Kool-Aid still immediately recognize the Kool-Aid Man, the bright red color, the "Oh Yeah!", and the playful chaos surrounding the brand.</p>
+      <p class="body">Kool-Aid's presence extends far beyond advertising. The brand continues appearing organically across music, internet culture, comedy, and social conversation, reinforcing how deeply embedded it remains within everyday culture.</p>
+    </div>
+    <div class="split-card">
+      <span class="tag tg-orange" style="margin-bottom:1rem;">Cultural References</span>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="background:rgba(244,121,32,.06);border-radius:14px;padding:1.2rem 1.5rem;">
+          <p class="body" style="font-weight:800;margin-bottom:.3rem;">Migos "Taco Tuesday"</p>
+          <p class="body" style="font-style:italic;color:#555;">"Taco Tuesday, I got the cheese, she tasting the Kool-Aid."</p>
+        </div>
+        <div style="background:rgba(244,121,32,.06);border-radius:14px;padding:1.2rem 1.5rem;">
+          <p class="body" style="font-weight:800;margin-bottom:.3rem;">DaBaby "Kool-Aid" reference</p>
+          <p class="body" style="font-style:italic;color:#555;">"I got the juice, juice, juice, I got the juice like I'm Kool-Aid."</p>
+        </div>
+      </div>
+      <p class="body" style="margin-top:1rem;">These references demonstrate that Kool-Aid still moves naturally through culture without needing forced relevance campaigns or celebrity partnerships to remain recognizable.</p>
+    </div>
+  </div>
+
+  <!-- Insight: Not awareness consideration -->
+  <div class="ib bg-orange rv">
+    <div class="ib-deco" style="width:600px;height:600px;top:-220px;right:-200px;"></div>
+    <div class="ib-deco" style="width:300px;height:300px;bottom:-120px;left:-80px;"></div>
+    <div class="ib-in">
+      <span class="ib-sup">The Research Revealed</span>
+      <p class="ib-stmt">THE CHALLENGE IS NOT <span style="color:var(--yellow);">AWARENESS.</span> IT IS <span style="color:var(--yellow);">CONSIDERATION.</span></p>
+      <p class="ib-body">The research revealed a major tension surrounding the brand today. Parents still feel emotionally connected to Kool-Aid, but many no longer feel comfortable purchasing it regularly because of concerns surrounding sugar, artificial dyes, and perceptions of artificiality. That challenge becomes even more important when competing against Capri Sun. Capri Sun currently feels safer, more modern, and more parent-approved, despite operating within a very similar emotional and family-centered space. As a result, Kool-Aid risks losing relevance not because consumers stopped recognizing the brand, but because competing products began to feel easier for parents to justify purchasing. "Kool-Aid Your Way" directly addresses that problem without removing what made Kool-Aid emotionally recognizable in the first place.</p>
+    </div>
+  </div>
+
+  <!-- Campaign Goal -->
+  <div class="vp rv">
+    <div class="vt" style="background:rgba(244,121,32,.04);border-right:1.5px solid rgba(244,121,32,.12);">
+      <span class="tag tg-orange">Campaign Goal</span>
+      <h3 class="disp" style="color:var(--orange);">Rebuild consideration. Preserve the core.</h3>
+      <p class="body">Rebuild parent consideration while modernizing Kool-Aid for a new generation without losing the brand's core essence of shared everyday fun.</p>
+      <p class="body">The campaign accomplishes this by combining ingredient modernization, participatory experiences, family-centered interaction, customization, digital engagement, and emotional familiarity into one connected brand system.</p>
+    </div>
+    <div class="vt">
+      <span class="tag tg-orange">What Makes This Different</span>
+      <h3 class="disp" style="color:var(--orange);">Participation as differentiation.</h3>
+      <p class="body">Rather than abandoning Kool-Aid's colorful personality, the campaign modernizes the way that personality is expressed. The updated packaging, reduced sugar positioning, removal of artificial dyes, and participatory Twist. Shake. Activate. system directly respond to parent concerns while preserving the playful interaction consumers already associate with Kool-Aid.</p>
+      <p class="body">At the same time, the campaign strengthens differentiation against Capri Sun by leaning into something Kool-Aid uniquely owns: participation.</p>
+    </div>
+  </div>
+
+  <!-- STMT: Capri Sun vs Kool-Aid -->
+  <div class="stmt-card bg-orange rv">
+    <div class="ib-deco" style="width:400px;height:400px;bottom:-150px;left:-120px;"></div>
+    <div class="stmt-card-in">
+      <span class="stmt-super" style="color:rgba(255,255,255,.4);">The Distinction</span>
+      <p class="stmt-big" style="color:#fff;">
+        Capri Sun is convenient because it arrives <span style="color:var(--yellow);">complete.</span><br>
+        Kool-Aid becomes meaningful because consumers help <span style="color:var(--yellow);">create it.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- How this solidifies Card 1: Works Across All Mediums -->
+  <div class="vp rv">
+    <div class="vt" style="background:rgba(244,121,32,.04);border-right:1.5px solid rgba(244,121,32,.12);">
+      <h3 class="disp" style="color:var(--orange);font-size:clamp(2.8rem,5vw,5.5rem);line-height:.92;">How this solidifies Kool-Aid as a modern everyday family drink.</h3>
+      <p class="body">The campaign does not ask consumers to passively consume Kool-Aid. It asks them to interact with it, personalize it, and make it their own. That idea carries consistently throughout every part of the campaign.</p>
+    </div>
+    <div class="vi" style="position:relative;overflow:hidden;">
+      <img src="https://www.thinkremark.com/hs-fs/hubfs/r_medium-is-the-message-1.jpg?width=750&height=500&name=r_medium-is-the-message-1.jpg" alt="The medium is the message" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;display:block;"/>
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.45);"></div>
+      <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;padding:4rem;">
+        <h3 style="font-family:var(--font-display);font-size:clamp(3rem,6vw,7rem);color:#fff;line-height:.9;letter-spacing:-.02em;text-align:center;">Works across all mediums.</h3>
+      </div>
+    </div>
+  </div>
+  <div class="split rv">
+    <div class="split-card">
+      <p class="body">That idea carries consistently throughout every part of the campaign: flavor customization, digital participation, playground activations, Roblox integrations, social engagement, "What's Your Kool Combo?", Mix Lab experiences, and collaborative storytelling.</p>
+    </div>
+    <div class="split-card">
+      <p class="body">That becomes especially important for a newer generation growing up within participatory digital culture. Younger audiences no longer simply watch brands. They remix them, personalize them, share them, and expect interaction. "Kool-Aid Your Way" allows Kool-Aid to evolve into that environment naturally because participation has always existed at the center of the product itself.</p>
+    </div>
+  </div>
+
+  <!-- How this solidifies Card 2: Preserves the Emotional Heart -->
+  <div class="vp rv">
+    <div class="vi" style="position:relative;overflow:hidden;">
+      <img src="https://t3.ftcdn.net/jpg/01/67/67/86/360_F_167678650_LyFWCMDio8hEN6uTbJgM1InpsQUpdwQp.jpg" alt="Kids having fun" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25;display:block;"/>
+      <div style="position:absolute;inset:0;background:rgba(244,121,32,.75);"></div>
+      <div style="position:relative;z-index:2;height:100%;display:flex;align-items:center;padding:clamp(3rem,5vw,5rem);">
+        <h3 style="font-family:var(--font-display);font-size:clamp(3rem,6vw,7rem);color:#fff;line-height:.9;letter-spacing:-.02em;">Preserves the emotional heart of the brand.</h3>
+      </div>
+    </div>
+    <div class="vt">
+      <p class="body">The campaign preserves the emotional heart of the brand. It does not ask Kool-Aid to become something it is not. It asks the brand to become a better version of what it already is: colorful, participatory, family-centered, and deeply embedded in the shared everyday moments that make Kool-Aid memorable.</p>
+      <p class="body">The campaign simply modernizes the relationship between Kool-Aid and the households who already know it. As consumer expectations continue evolving, Kool-Aid does not need to abandon its personality to stay relevant. It needs to listen, adapt, and continue making families feel included in the experience. "Kool-Aid Your Way" transforms that idea into a modern campaign system built around collaboration, participation, and shared everyday fun.</p>
+    </div>
+  </div>
+
+  <!-- Because ultimately standalone stmt -->
+  <div class="stmt-card bg-orange rv">
+    <div class="ib-deco" style="width:500px;height:500px;bottom:-180px;right:-160px;"></div>
+    <div class="stmt-card-in">
+      <p class="stmt-big" style="color:#fff;">Because ultimately, more <span style="color:var(--yellow);">Kool-Aid</span> still means more <span style="color:var(--yellow);">fun.</span></p>
+    </div>
+  </div>
+
+</div>
+
+<!-- OUTRO -->
+<section class="outro">
+  <div class="od" style="width:600px;height:600px;background:var(--red);top:-240px;right:-240px;opacity:.12;"></div>
+  <div class="od" style="width:300px;height:300px;background:var(--dark-blue);bottom:-100px;left:-80px;opacity:.1;"></div>
+  <img class="outro-img" src="https://static.wikia.nocookie.net/adventures-of-chris-and-tifa/images/b/b3/KoolAidMan.png/revision/latest?cb=20250724002130" alt="Kool-Aid Man"/>
+  <h2 class="outro-hed">OH<br>YEAH.</h2>
+  <button onclick="(function(){var a=document.getElementById('ohyeah-audio');if(a){a.currentTime=0;var p=a.play();if(p!==undefined){p.catch(function(){a.load();a.play();});}}})()" style="margin-top:2.5rem;position:relative;z-index:2;font-family:var(--font-body);font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:#fff;color:#111;border:none;border-radius:999px;padding:14px 32px;cursor:pointer;display:flex;align-items:center;gap:.7rem;transition:transform .15s,box-shadow .15s;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+    <span style="font-size:1.1rem;">▶</span> Press to Play
+  </button>
+  <audio id="ohyeah-audio" src="https://drive.google.com/uc?id=1OMn8lBjIIAuVxarJIQauZNXkd5TCdjzb&export=download" crossorigin="anonymous" preload="auto"></audio>
+</section>
+
+<script>
+const pto=document.getElementById('pto'),ptobg=document.getElementById('ptobg'),ptolbl=document.getElementById('ptolbl');
+function doT(c,t,lbl,cb){
+  ptobg.style.background=c;ptolbl.style.color=t;ptolbl.textContent=lbl;
+  pto.classList.add('on');
+  setTimeout(()=>{ cb(); setTimeout(()=>pto.classList.remove('on'),600); },500);
+}
+document.querySelectorAll('a[href^="#s-"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(!el) return;
+    doT(a.dataset.c||'#0056A4',a.dataset.t||'#fff',a.textContent.trim(),()=>el.scrollIntoView({behavior:'auto'}));
+  });
+});
+
+const NAs=document.querySelectorAll('#NL a');
+const sids=['s-oh','s-bg','s-pe','s-ch','s-now'];
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting) NAs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); });
+},{threshold:.15});
+sids.forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
+
+const rev=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis');rev.unobserve(e.target); } });
+},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>rev.observe(el));
+
+// Flip cards
+document.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+});
+
+</script>
+
+<!-- FOOTER: Sources -->
+<footer style="background:var(--yellow);padding:clamp(4rem,8vh,8rem) var(--pi);">
+  <div style="max-width:var(--mw);margin:0 auto;">
+    <p style="font-family:var(--font-body);font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2.5rem;">Sources</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:.8rem 3rem;">
+
+      <a href="https://www.koolaid.com/" target="_blank" class="src-link">Kool-Aid Official Website</a>
+      <a href="https://www.gatorade.com/" target="_blank" class="src-link">Gatorade Official Website</a>
+      <a href="https://www.capri-sun.com/" target="_blank" class="src-link">Capri Sun Official Website</a>
+      <a href="https://www.hawaiianpunch.com/" target="_blank" class="src-link">Hawaiian Punch Official Website</a>
+      <a href="https://youtu.be/DszH7xzy6k8?si=kIrmIexL31rAaiDO" target="_blank" class="src-link">Video Reference YouTube</a>
+      <a href="https://www.adweek.com/brand-marketing/kool-aid-is-earning-its-place-in-gen-z-culture-one-sneaker-at-a-time/" target="_blank" class="src-link">Kool-Aid Is Earning Its Place in Gen Z Culture One Sneaker at a Time Adweek</a>
+      <a href="https://www.bevnet.com/magazine/issue/2023/slow-growth-for-next-generation-of-kids-drinks/#mobile-menu" target="_blank" class="src-link">Slow Growth for Next Generation of Kids Drinks BevNet</a>
+      <a href="https://www.bevnet.com/magazine/issue/2025/the-parent-child-crossover-kids-drinks-embrace-grown-up-health-trends/" target="_blank" class="src-link">The Parent-Child Crossover: Kids Drinks Embrace Grown-Up Health Trends BevNet</a>
+      <a href="https://www.bevnet.com/magazine/issue/2024/pouch-paradise-how-capri-sun-dominates-kids-drinks/" target="_blank" class="src-link">Pouch Paradise: How Capri Sun Dominates Kids Drinks BevNet</a>
+      <a href="https://www.tiktok.com/@tubi" target="_blank" class="src-link">Tubi Social Media Post / Kool-Aid Sugar Meme TikTok</a>
+      <a href="https://www.youtube.com/results?search_query=Nicki+Minaj+Funny+Marco+Kool-Aid" target="_blank" class="src-link">Nicki Minaj Interview with Funny Marco YouTube</a>
+      <a href="https://news.nike.com/news/ja-morant-kool-aid-nike-ja-2" target="_blank" class="src-link">Ja Morant x Kool-Aid Nike Collaboration Nike News</a>
+      <span class="src-link" style="cursor:default;color:#fff;">Simmons Consumer Research Data Internal segmentation &amp; behavioral data</span>
+      <span class="src-link" style="cursor:default;color:#fff;">Original Consumer Survey &amp; Interviews Primary qualitative research conducted by author</span>
+
+    </div>
+  </div>
+</footer>
+</body>
+</html>
